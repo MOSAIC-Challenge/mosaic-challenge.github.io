@@ -1,0 +1,41 @@
+---
+title: Challenge Tasks
+kicker: Scientific scope
+lead: "Three primary tasks share a common view of sentence-level multilingual and code-switched speech."
+permalink: /tasks/
+---
+
+Each task captures a different part of the same speech-processing problem. The descriptions below communicate the intended scientific scope; final formats, labels, and scoring procedures will be released separately.
+
+<div class="task-detail-grid">
+  <section class="task-detail">
+    <span class="tag">Task 1</span>
+    <h3>Speaker clustering</h3>
+    <p><strong>Question:</strong> Which recordings belong to the same speaker?</p>
+    <p>Systems will associate sentence-level recordings with consistent predicted speaker identities, including when a speaker changes language.</p>
+  </section>
+  <section class="task-detail">
+    <span class="tag">Task 2</span>
+    <h3>Language identification</h3>
+    <p><strong>Question:</strong> Which language is each lexical unit in?</p>
+    <p>Systems will assign language labels at a fine-grained level so that within-sentence language use and switch points can be studied.</p>
+  </section>
+  <section class="task-detail">
+    <span class="tag">Task 3</span>
+    <h3>Speech recognition</h3>
+    <p><strong>Question:</strong> What was said?</p>
+    <p>Systems will produce text for multilingual and code-switched speech under consistent normalization and scoring conventions.</p>
+  </section>
+</div>
+
+## Shared processing setting
+
+The challenge is designed around sentence-level recordings, with one speaker in each recording. Speaker clustering operates across recordings; the task is not within-recording speaker diarization. Language and transcription outputs are intended to remain aligned through a common representation.
+
+Modular, cascaded, and jointly trained approaches are within the proposed scope. The use and disclosure of external models, data, and services will be governed by the final participation rules.
+
+## Computational efficiency
+
+Computational cost is an additional evaluation dimension for the complete processing pipeline. The organizers are developing a protocol that can describe local CPU use, GPU use, and external API use without treating them as directly interchangeable.
+
+{% include placeholder.html title="Technical specification in preparation" text="The final output schema, participation rules, scoring metrics, efficiency protocol, and validation tools will be published after organizer review." link="/evaluation/" link_label="View evaluation status" %}

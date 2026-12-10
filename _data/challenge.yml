@@ -1,0 +1,16 @@
+name: "MOSAIC 2027"
+full_name: "Mixed-language Open Speech - Accuracy, Inclusion and Cost"
+conference_label: "Interspeech 2027 Challenge"
+status_short: "Pre-selected challenge"
+status_message: "MOSAIC has been pre-selected as an Interspeech 2027 challenge. Final inclusion remains subject to the conference review process."
+contact:
+  label: "Challenge contacts"
+  people:
+    - name: "Hongchen Wu"
+      email: "hwu480@gatech.edu"
+    - name: "Yixin Gu"
+      email: "yixingu2@illinois.edu"
+links:
+  conference: "https://interspeech2027.org/"
+  code_of_conduct: "https://www.isca-speech.org/isca-code-of-ethics/"
+  github: "https://github.com/MOSAIC-Challenge"

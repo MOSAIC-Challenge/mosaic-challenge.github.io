@@ -1,0 +1,29 @@
+---
+title: Organizers
+kicker: MOSAIC team
+lead: "An interdisciplinary team working across bilingual speech, linguistics, speech processing, evaluation, and machine learning."
+permalink: /organizers/
+---
+<div class="organizer-grid">
+  {% for organizer in site.data.organizers %}
+  <article class="organizer-card">
+    {% if organizer.photo %}
+      <img class="organizer-photo organizer-photo--image" src="{{ organizer.photo | relative_url }}" alt="{{ organizer.name }}">
+    {% else %}
+      <div class="organizer-photo" role="img" aria-label="Photo placeholder for {{ organizer.name }}">
+        <span>{{ organizer.initials }}</span>
+        <small>Photo</small>
+      </div>
+    {% endif %}
+    <div class="organizer-card__content">
+      <h2>{{ organizer.name }}</h2>
+      <p class="organizer-card__affiliation">{{ organizer.affiliation }}</p>
+      <p>{{ organizer.bio }}</p>
+      <a href="mailto:{{ organizer.email }}">{{ organizer.email }}</a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+<h2 id="contact">Challenge contacts</h2>
+<p>For general challenge questions, contact <a href="mailto:hwu480@gatech.edu">Hongchen Wu</a> or <a href="mailto:yixingu2@illinois.edu">Yixin Gu</a>.</p>

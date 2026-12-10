@@ -1,0 +1,7 @@
+<div class="timeline" aria-label="Preliminary challenge timeline">
+{% for item in site.data.dates %}<div class="timeline-item">
+<time datetime="{{ item.iso }}">{{ item.date }}</time>
+<div class="timeline-marker" aria-hidden="true"></div>
+<div><h3>{{ item.milestone }}</h3>{% if item.status == "tentative" %}<span class="tag">Preliminary</span>{% endif %}</div>
+</div>{% endfor %}
+</div>

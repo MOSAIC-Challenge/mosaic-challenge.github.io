@@ -1,0 +1,34 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand brand--footer" href="{{ '/' | relative_url }}">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="brand-copy"><strong>MOSAIC</strong><small>2027</small></span>
+      </a>
+      <p>{{ site.data.challenge.full_name }}</p>
+      <p class="footer-status">{{ site.data.challenge.status_short }}</p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="{{ '/overview/' | relative_url }}">Challenge overview</a></li>
+        <li><a href="{{ '/tasks/' | relative_url }}">Challenge tasks</a></li>
+        <li><a href="{{ '/dates/' | relative_url }}">Important dates</a></li>
+        <li><a href="{{ '/faq/' | relative_url }}">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        {% for person in site.data.challenge.contact.people %}
+          <li><a href="mailto:{{ person.email }}">{{ person.name }}</a></li>
+        {% endfor %}
+      </ul>
+      <a class="footer-github" href="{{ site.data.challenge.links.github }}">MOSAIC on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2027 MOSAIC Challenge organizers.</p>
+    <p>This website does not imply final acceptance into the Interspeech 2027 programme.</p>
+  </div>
+</footer>

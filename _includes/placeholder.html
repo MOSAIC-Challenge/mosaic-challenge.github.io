@@ -1,0 +1,8 @@
+<div class="placeholder-panel">
+  <span class="placeholder-panel__icon" aria-hidden="true">◇</span>
+  <div>
+    <h2>{{ include.title | default: "Details in preparation" }}</h2>
+    <p>{{ include.text | default: "The organizing team is finalizing this information. Confirmed details will be published here when available." }}</p>
+    {% if include.link %}<a class="text-link" href="{{ include.link | relative_url }}">{{ include.link_label | default: "View important dates" }} <span aria-hidden="true">→</span></a>{% endif %}
+  </div>
+</div>

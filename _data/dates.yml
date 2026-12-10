@@ -1,0 +1,48 @@
+- date: "24 November 2026"
+  iso: "2026-11-24"
+  milestone: "Challenge pre-selection notification"
+  status: tentative
+- date: "1 December 2026"
+  iso: "2026-12-01"
+  milestone: "Registration opens; toolkit, baselines, data instructions, and computational cost reporting materials released"
+  status: tentative
+- date: "15 December 2026"
+  iso: "2026-12-15"
+  milestone: "Development leaderboard opens"
+  status: tentative
+- date: "11 January 2027"
+  iso: "2027-01-11"
+  milestone: "Rules published; blind set confirmed or fallback announced"
+  status: tentative
+- date: "18 January 2027"
+  iso: "2027-01-18"
+  milestone: "Evaluation audio released"
+  status: tentative
+- date: "25 January 2027"
+  iso: "2027-01-25"
+  milestone: "System outputs and computational cost reports due"
+  status: tentative
+- date: "1 February 2027"
+  iso: "2027-02-01"
+  milestone: "Preliminary results sent to teams"
+  status: tentative
+- date: "9 February 2027"
+  iso: "2027-02-09"
+  milestone: "Interspeech paper submission deadline"
+  status: tentative
+- date: "16 February 2027"
+  iso: "2027-02-16"
+  milestone: "Interspeech paper update deadline"
+  status: tentative
+- date: "31 March 2027"
+  iso: "2027-03-31"
+  milestone: "Reproduction checks complete and final rankings published"
+  status: tentative
+- date: "2 June 2027"
+  iso: "2027-06-02"
+  milestone: "Interspeech paper acceptance notification"
+  status: tentative
+- date: "29 August - 2 September 2027"
+  iso: "2027-08-29"
+  milestone: "Challenge session and winner announcement in Sao Paulo"
+  status: tentative

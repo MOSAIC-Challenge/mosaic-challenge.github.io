@@ -1,0 +1,23 @@
+title: "MOSAIC 2027"
+tagline: "Mixed-language Open Speech - Accuracy, Inclusion and Cost"
+description: "An Interspeech 2027 challenge for unified, inclusive, and computationally accessible processing of multilingual and code-switched speech."
+url: "https://mosaic-challenge.github.io"
+baseurl: ""
+lang: "en"
+timezone: "America/New_York"
+permalink: pretty
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+exclude:
+  - AGENTS.md
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page

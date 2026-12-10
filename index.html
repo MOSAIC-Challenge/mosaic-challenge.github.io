@@ -1,0 +1,57 @@
+---
+layout: default
+title: Home
+body_class: home
+description: "MOSAIC 2027 is a challenge for unified processing of multilingual and code-switched speech, emphasizing accuracy, inclusion, and computational accessibility."
+---
+<section class="home-hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">{{ site.data.challenge.conference_label }}</p>
+      <h1>MOSAIC <span>{{ site.data.challenge.full_name }}</span></h1>
+      <p class="hero-lead">MOSAIC studies multilingual and code-switched speech through three connected tasks: identifying the speaker, identifying the language of each lexical unit, and transcribing what was said. The challenge also considers performance across language pairs and the computational resources required by each system.</p>
+      <div class="button-row">
+        <a class="button" href="{{ '/overview/' | relative_url }}">Challenge overview <span aria-hidden="true">→</span></a>
+        <a class="button button--ghost" href="{{ '/dates/' | relative_url }}">Important dates</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include status-banner.html %}
+
+<section class="section task-section" id="tasks">
+  <div class="container">
+    <div class="section-heading">
+      <div><p class="eyebrow">Challenge tasks</p><h2>Three connected questions</h2></div>
+      <p>Each sentence-level recording contains one speaker. Systems will connect recordings from the same speaker, label the language used, and produce a transcript.</p>
+    </div>
+    <div class="task-grid">
+      <article class="task-card"><span class="task-number">T1</span><h3>Speaker clustering</h3><p class="task-question">Who spoke?</p><p>Group recordings that belong to the same speaker, including speech produced across languages.</p></article>
+      <article class="task-card"><span class="task-number">T2</span><h3>Language identification</h3><p class="task-question">Which language was used?</p><p>Identify the language associated with each lexical unit and locate language transitions.</p></article>
+      <article class="task-card"><span class="task-number">T3</span><h3>Speech recognition</h3><p class="task-question">What was said?</p><p>Transcribe multilingual and code-switched speech in a consistent, comparable form.</p></article>
+    </div>
+    <div class="dimension-band dimension-band--simple">
+      <div><h3>Computational efficiency</h3><p>The challenge will record the resources used by the complete processing pipeline. Detailed measurement and ranking procedures are still being finalized.</p></div>
+      <a href="{{ '/evaluation/' | relative_url }}">Evaluation plan →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section schedule-section">
+  <div class="container schedule-preview">
+    <div class="schedule-intro"><p class="eyebrow">Working schedule</p><h2>Important dates</h2><p>These dates come from the current challenge proposal and remain preliminary.</p><a class="text-link" href="{{ '/dates/' | relative_url }}">View the complete timeline <span aria-hidden="true">→</span></a></div>
+    <ol class="schedule-list">
+      {% for item in site.data.dates limit:4 %}
+      <li><time datetime="{{ item.iso }}">{{ item.date }}</time><span>{{ item.milestone }}</span></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container organizer-callout organizer-callout--simple">
+    <div><p class="eyebrow">Organizing team</p><h2>Researchers in speech science, linguistics, and machine learning</h2><p>The team includes researchers from the Georgia Institute of Technology, the University of Illinois Urbana-Champaign, and independent research.</p></div>
+    <div class="organizer-links"><a class="text-link" href="{{ '/organizers/' | relative_url }}">Organizer profiles <span aria-hidden="true">→</span></a><a href="mailto:{{ site.data.challenge.contact.people[0].email }}">Contact the challenge</a></div>
+  </div>
+</section>

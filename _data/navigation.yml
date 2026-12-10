@@ -1,0 +1,30 @@
+- title: Home
+  url: /
+- title: About
+  children:
+    - title: Challenge Overview
+      url: /overview/
+    - title: Challenge Tasks
+      url: /tasks/
+- title: Participate
+  children:
+    - title: Important Dates
+      url: /dates/
+    - title: Registration
+      url: /registration/
+    - title: Submission Guidelines
+      url: /submission/
+    - title: FAQ
+      url: /faq/
+- title: Resources
+  children:
+    - title: Datasets
+      url: /datasets/
+    - title: Evaluation Plan
+      url: /evaluation/
+    - title: Baseline Systems
+      url: /baselines/
+    - title: Leaderboard
+      url: /leaderboard/
+- title: Organizers
+  url: /organizers/
