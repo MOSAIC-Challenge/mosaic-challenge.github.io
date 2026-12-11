@@ -1,11 +1,7 @@
 - title: Home
   url: /
-- title: About
-  children:
-    - title: Challenge Overview
-      url: /overview/
-    - title: Challenge Tasks
-      url: /tasks/
+- title: Challenge Tasks
+  url: /tasks/
 - title: Participate
   children:
     - title: Important Dates
