@@ -232,7 +232,6 @@ tbody tr:nth-child(even) { background: var(--paper); }
 .footer-grid a { color: #e4edf3; text-decoration: none; }
 .footer-grid a:hover { color: var(--gold-light); }
 .footer-status { color: var(--gold-light); font-size: .82rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
-.footer-github { display: inline-block; margin-top: 13px; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 30px; margin-top: 55px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); font-size: .78rem; }
 .footer-bottom p { margin: 0; }
 
