@@ -27,6 +27,7 @@ If you only need to review content, most pages can be edited without running Jek
 | Timeline | `_data/dates.yml` |
 | Organizer profiles | `_data/organizers.yml` |
 | Public utterance JSON contract | `schema.json` |
+| Logo master and PNG exports | `assets/brand/mosaic-logo.svg` and `assets/brand/mosaic-logo.png` |
 | Colors and layout | `assets/css/main.css` |
 | Homepage | `index.html` |
 
