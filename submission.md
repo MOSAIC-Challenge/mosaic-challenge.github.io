@@ -17,7 +17,9 @@ Each test WAV requires one same-stem participant JSON. The JSON contains:
 - a display transcript; and
 - ordered lexical scoring tokens with concrete token-language labels.
 
-Participant tokens must use a lowercase ISO 639-3 language code from the declared pair. Participant predictions may not use `amb`, `mul`, `und`, or `zxx`. No recording-level or token-level timestamps are required.
+Participant tokens must use a lowercase ISO 639-3 language code from the declared pair. If the language is difficult to determine, the participant must still submit its best guess from those two languages. Participant predictions may not use `amb`, `mul`, `und`, or `zxx`. No recording-level or token-level timestamps are required.
+
+The organizers will compare these files with private reference JSON files. A reference-only `amb` label indicates that either language declared for the file is acceptable for that token; it is never a valid participant output.
 
 See [Dataset Format]({{ '/datasets/' | relative_url }}) for examples and the [current JSON Schema]({{ '/schema.json' | relative_url }}).
 

@@ -23,6 +23,12 @@ Each WAV contains one sentence spoken by one speaker. Recording-level and token-
 
 The final eligible corpora, language-pair coverage, splits, licenses, and download instructions are still being finalized. Preliminary corpus totals are intentionally omitted until the merged release passes filtering, licensing, and validation checks.
 
+## Training and test releases
+
+Training and development releases will include WAV files and their reference JSON files. For the blind test split, participating teams will receive all test WAV files and a release manifest containing the identifiers and declared language pair needed to construct predictions. The organizers will retain the test reference JSON files privately.
+
+Teams must return exactly one same-stem, schema-compatible JSON file for every test WAV. The submitted JSON files will be matched by `utterance_id` and compared with the organizers' private references. Test audio is therefore the system input; submitted JSON is the system output.
+
 ## Utterance JSON
 
 The same minimal JSON structure is used for ground-truth files and participant predictions:
@@ -61,7 +67,9 @@ The same minimal JSON structure is used for ground-truth files and participant p
 - Ground-truth references may use `amb` only when `accepted_languages` explicitly lists both acceptable languages from the declared pair.
 - Clearly mixed-script forms are split into language-bearing scoring units. For example, `准备ing` becomes `准/cmn`, `备/cmn`, and `ing/eng`.
 
-Reference-only `amb` tokens remain lexical speech-recognition units, but they neither create nor bridge a switch point.
+Reference-only `amb` means that the spoken token is present but its language identity cannot be resolved reliably between the two languages declared for that file. It is not a third language label. Participants must make their best concrete guess and submit one of the two declared language codes; they must not submit `amb`. When the aligned reference token is `amb`, either language in that reference token's `accepted_languages` list is treated as correct for language identification.
+
+An `amb` reference token remains a lexical speech-recognition unit, but it neither creates nor bridges a switch point.
 
 ## Language-pair folders and identifiers
 

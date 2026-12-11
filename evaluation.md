@@ -19,10 +19,16 @@ The evaluation has three broad dimensions:
 
 Accuracy-oriented results are calculated separately for every declared language pair. The headline value for each metric is the unweighted macro-average of its pair-level results, so every pair contributes equally regardless of its hours, utterance count, or number of reference events. Pair-level results and overall micro results will also be reported as diagnostics.
 
+## Blind-test scoring
+
+Participants receive the test WAV files and the release manifest, but not the reference JSON files. A valid submission contains exactly one same-stem JSON prediction for every test WAV. Predictions are matched to the private references by `utterance_id` after schema and package-level validation.
+
+Participant language labels must always be a concrete best guess from the file's declared language pair. Participant submissions may not use `amb`. A private reference may label a token `amb` when its language identity cannot be resolved reliably between the two declared languages. For that aligned token, either language listed in the reference token's `accepted_languages` field is scored as correct. An `amb` reference does not create or bridge a switch point.
+
 ## Planned task metrics
 
 - **Speaker clustering:** B-cubed F1. Cluster labels are arbitrary and are compared with reference speakers in a permutation-invariant manner.
-- **Language identification:** token-language results based on aligned lexical scoring units.
+- **Language identification:** token-language results based on aligned lexical scoring units, including the reference-only `amb` handling described above.
 - **Switch points:** precision, recall, and F1 at exact aligned lexical boundaries. There is no plus-or-minus-one-token tolerance.
 - **Speech recognition:** mixed text error after common multilingual normalization.
 
