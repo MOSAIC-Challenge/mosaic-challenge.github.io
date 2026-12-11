@@ -1,30 +1,86 @@
 ---
 title: Submission Guidelines
 kicker: Participate
-lead: "The participant output structure is confirmed; platform instructions and the complete participation rules are still being finalized."
+lead: "Prepare one schema-compatible JSON prediction for every blind-test WAV and package the complete set for validation and private scoring."
 permalink: /submission/
 ---
 
-{% include placeholder.html title="Submission platform in preparation" text="The official platform, upload packaging, submission limits, and computational cost reporting instructions will be published before evaluation begins." link="/dates/" %}
+{% include placeholder.html title="Submission platform in preparation" text="The official platform, archive filename, submission limits, validation utility, and computational cost reporting instructions will be published before evaluation begins." link="/dates/" %}
 
-## Prediction files
+## Overview
 
-Each test WAV requires one same-stem participant JSON. The JSON contains:
+Participating teams will receive all blind-test WAV files and a release manifest, but not the reference JSON files. Teams must submit exactly one same-stem JSON prediction for every test WAV. Predictions are matched to the organizers' private references by `utterance_id` after structural and package-level validation.
 
-- the utterance ID and WAV basename;
-- one predicted speaker ID, reused consistently across recordings assigned to the same speaker;
-- the declared language pair;
-- a display transcript; and
-- ordered lexical scoring tokens with concrete token-language labels.
+No audio files should be returned with a submission. The final archive structure and platform-specific packaging instructions will be added here when the submission platform is confirmed.
 
-Participant tokens must use a lowercase ISO 639-3 language code from the declared pair. If the language is difficult to determine, the participant must still submit its best guess from those two languages. Participant predictions may not use `amb`, `mul`, `und`, or `zxx`. No recording-level or token-level timestamps are required.
+## Required prediction files
 
-The organizers will compare these files with private reference JSON files. A reference-only `amb` label indicates that either language declared for the file is acceptable for that token; it is never a valid participant output.
+For a test file named `utt_k7m4q2x5n6pv3d6f.wav`, the submission must contain `utt_k7m4q2x5n6pv3d6f.json` in the corresponding language-pair directory:
 
-See [Dataset Format]({{ '/datasets/' | relative_url }}) for examples and the [current JSON Schema]({{ '/schema.json' | relative_url }}).
+```text
+submission/
+├── eng-cmn/
+│   ├── utt_k7m4q2x5n6pv3d6f.json
+│   └── utt_h3p7v2m9q4w6n8kd.json
+└── eng-jpn/
+    └── utt_b6n2q5t4v7m3x5kc.json
+```
 
-## Participation principles
+The participant JSON uses the same minimal structure as the reference:
 
-Systems must operate automatically and provide exactly one prediction for every required test utterance. Participants will be required to disclose external resources and provide sufficient information to support reproducibility checks. Selected submissions may be asked to provide additional implementation materials.
+```json
+{
+  "utterance_id": "utt_k7m4q2x5n6pv3d6f",
+  "audio": "utt_k7m4q2x5n6pv3d6f.wav",
+  "speaker_id": "cluster_0042",
+  "language_pair": ["eng", "cmn"],
+  "text": "...",
+  "tokens": [
+    {"token": "hello", "language": "eng"},
+    {"token": "你", "language": "cmn"}
+  ]
+}
+```
 
-The complete rules, cost-report format, submission limits, and audit procedure remain in preparation.
+| Field | Submission requirement |
+| --- | --- |
+| `utterance_id` | Copy the identifier supplied for the test WAV. It must equal the WAV and JSON stems. |
+| `audio` | Copy the WAV basename, including `.wav`. Do not include a path. |
+| `speaker_id` | Supply one predicted speaker-cluster ID for the recording and reuse it consistently for recordings assigned to the same speaker. |
+| `language_pair` | Copy the two lowercase ISO 639-3 codes declared in the release manifest. |
+| `text` | Supply the system's human-readable transcript. |
+| `tokens` | Supply the ordered lexical scoring units and a concrete language label for every token. This array is authoritative for scoring. |
+
+[Download the current JSON Schema]({{ '/schema.json' | relative_url }})
+
+## Token and language requirements
+
+- Include lexical scoring units only.
+- Omit punctuation, laughter, noise, silence, fillers, partial-word markers, and annotation tags.
+- Use one concrete lowercase ISO 639-3 language code from the file's declared pair for every participant token.
+- Do not submit `amb`, `mul`, `und`, or `zxx`.
+- If a token's language is difficult to determine, submit the system's best guess from the two declared languages.
+- Split clearly mixed-script forms into language-bearing scoring units. For example, `准备ing` becomes `准/cmn`, `备/cmn`, and `ing/eng`.
+- Do not include recording-level or token-level timestamps.
+
+Private references may use `amb` when a spoken token's language identity cannot be resolved reliably between the two declared languages. For such an aligned reference token, either language listed in its `accepted_languages` field is correct. `amb` is reference-only and is never a valid participant output.
+
+## Package validation
+
+The published JSON Schema checks the common per-file structure. The submission validator will additionally require that:
+
+- every expected test WAV has exactly one prediction JSON;
+- there are no missing or extra utterances;
+- WAV, JSON, and `utterance_id` stems agree;
+- every language label belongs to the declared pair;
+- each pair agrees with the directory and release manifest;
+- participant files contain no `amb` tokens; and
+- speaker-cluster identifiers are used consistently across files.
+
+Submissions that fail validation will not be scored until corrected. The organizers plan to provide an automated validator so teams can check structure, filenames, coverage, and language labels before upload.
+
+## Participation requirements
+
+Systems must operate automatically. Participants will be required to disclose external data, pretrained models, services, and other resources, and to provide enough information to support reproducibility checks. Selected submissions may be asked for additional implementation materials.
+
+The complete participation rules, platform procedure, cost-report format, submission limits, and audit process remain in preparation.

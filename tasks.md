@@ -34,7 +34,7 @@ The challenge is designed around sentence-level recordings, with one speaker in 
 
 Modular, cascaded, and jointly trained approaches are within the proposed scope. The use and disclosure of external models, data, and services will be governed by the final participation rules.
 
-See [Dataset Format]({{ '/datasets/' | relative_url }}) for the shared utterance structure and token-label rules.
+See the [Submission Guidelines]({{ '/submission/' | relative_url }}) for the shared utterance structure and token-label rules, and [Dataset Download]({{ '/datasets/' | relative_url }}) for release-package information.
 
 ## Computational efficiency
 

@@ -18,7 +18,7 @@
       url: /faq/
 - title: Resources
   children:
-    - title: Dataset Format
+    - title: Dataset Download
       url: /datasets/
     - title: Evaluation Plan
       url: /evaluation/
