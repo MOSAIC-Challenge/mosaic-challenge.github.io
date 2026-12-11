@@ -58,7 +58,6 @@ The participant JSON uses the same minimal structure as the reference:
 - Include lexical scoring units only.
 - Omit punctuation, laughter, noise, silence, fillers, partial-word markers, and annotation tags.
 - Use one concrete lowercase ISO 639-3 language code from the file's declared pair for every participant token.
-- Do not submit `amb`, `mul`, `und`, or `zxx`.
 - If a token's language is difficult to determine, submit the system's best guess from the two declared languages.
 - Split clearly mixed-script forms into language-bearing scoring units. For example, `准备ing` becomes `准/cmn`, `备/cmn`, and `ing/eng`.
 - Do not include recording-level or token-level timestamps.
