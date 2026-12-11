@@ -1,11 +1,11 @@
 ---
 title: Evaluation Plan
 kicker: Resources
-lead: "The organizers are finalizing task metrics, pair-level reporting, computational efficiency measurement, and reproducibility checks."
+lead: "MOSAIC combines task accuracy, consistency across language pairs, and computational efficiency while keeping CPU, GPU, and API systems in separate cost categories."
 permalink: /evaluation/
 ---
 
-{% include placeholder.html title="Combined ranking details in preparation" text="Task-level metrics and pair-balanced reporting are defined below. Final metric-category weights, computational cost normalization, tie-breaking, and audit procedures will be published before evaluation begins." %}
+{% include placeholder.html title="Preliminary evaluation design" text="The task metrics, 75% accuracy / 25% efficiency weighting, and category-specific cost units below come from the current challenge proposal. Accuracy-component weights, cost normalization, hybrid-system accounting, tie-breaking, and audit thresholds will be finalized before evaluation begins." %}
 
 ## Evaluation dimensions
 
@@ -27,11 +27,46 @@ Participant language labels must always be a concrete best guess from the file's
 
 ## Planned task metrics
 
-- **Speaker clustering:** B-cubed F1. Cluster labels are arbitrary and are compared with reference speakers in a permutation-invariant manner.
-- **Language identification:** token-language results based on aligned lexical scoring units, including the reference-only `amb` handling described above.
-- **Switch points:** precision, recall, and F1 at exact aligned lexical boundaries. There is no plus-or-minus-one-token tolerance.
-- **Speech recognition:** mixed text error after common multilingual normalization.
+| Task | Primary metric | Secondary reporting |
+| --- | --- | --- |
+| Speaker clustering | B-cubed F1 | Seen-speaker identification accuracy, where applicable. |
+| Language identification | Token-level macro-F1 | Token-language accuracy and switch-point precision, recall, and F1. |
+| Speech recognition | Mixed error rate (MER) | Per-language token error rate and recognition errors near switch points. |
+
+Speaker-cluster labels are arbitrary and are compared with reference speakers in a permutation-invariant manner. Language-identification scoring uses aligned lexical units, including the reference-only `amb` handling described above. Switch points must match the exact aligned lexical boundary; there is no plus-or-minus-one-token tolerance.
 
 The scorer will normalize reference and hypothesis text identically. Planned rules include Unicode NFKC normalization, casefolding, punctuation removal, character-like scoring for Han characters and Japanese kana/kanji, and word scoring for other supported scripts. Additional split/merge and number-normalization behavior is still being implemented and tested.
 
-The relative weights of metric categories in any final combined challenge score remain undecided.
+## Leaderboards and ranking
+
+MOSAIC plans one main accuracy leaderboard and three separate accuracy-efficiency leaderboards. The main leaderboard ranks all eligible systems solely by accuracy. CPU, GPU, and API systems are ranked within their own computational categories and are not compared directly across categories.
+
+| Leaderboard | Ranking criterion | Cost measurement |
+| --- | --- | --- |
+| Main accuracy | 100% accuracy | Cost is not included. |
+| CPU | 75% accuracy + 25% efficiency | CPU core-hours per audio hour. |
+| GPU | 75% accuracy + 25% efficiency | GPU-hours per audio hour. |
+| API | 75% accuracy + 25% efficiency | USD per audio hour. |
+
+For each computational category, the proposed ranking score is:
+
+**S = 0.75A + 0.25E**
+
+Here, **A** is the normalized overall accuracy score and **E** is the normalized computational-efficiency score within the applicable category. The final accuracy-component weights and exact mapping from measured cost to the efficiency score will be published before evaluation begins.
+
+## Cost-measurement protocol
+
+Cost reporting covers the complete processing of the evaluation audio, including preprocessing, inference, and postprocessing:
+
+- **CPU submissions** report processing time and hardware specifications; cost is summarized as CPU core-hours per audio hour.
+- **GPU submissions** report processing time and hardware specifications; cost is summarized as GPU-hours per audio hour.
+- **API submissions** report actual billed charges, provider information, and usage logs; cost is summarized as USD per audio hour.
+- **Hybrid systems** disclose both local resource use and external API charges. Their final accounting procedure remains in preparation.
+
+Training and fine-tuning costs are reported separately and do not count toward the inference-efficiency score.
+
+## Eligibility and reproducibility
+
+Eligible submissions must provide predictions for all required test utterances, disclose external resources, and submit a complete cost report. Organizers may audit finalists and randomly sampled submissions. Systems that cannot reproduce their reported results or costs within the published verification criteria may be excluded from award consideration.
+
+Detailed hardware normalization, hybrid-system cost accounting, statistical tie-breaking, and audit thresholds remain preliminary and will be published before the challenge opens.

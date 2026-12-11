@@ -82,4 +82,6 @@ Submissions that fail validation will not be scored until corrected. The organiz
 
 Systems must operate automatically. Participants will be required to disclose external data, pretrained models, services, and other resources, and to provide enough information to support reproducibility checks. Selected submissions may be asked for additional implementation materials.
 
-The complete participation rules, platform procedure, cost-report format, submission limits, and audit process remain in preparation.
+Participants seeking inclusion on a CPU, GPU, or API accuracy-efficiency leaderboard must also submit a complete inference-cost report. CPU and GPU reports include processing time and hardware specifications; API reports include actual billed charges, provider information, and usage logs. Hybrid systems disclose both local resource use and external API charges. Training and fine-tuning costs are reported separately from evaluation-time inference costs.
+
+The complete participation rules, platform procedure, cost-report template, submission limits, hardware normalization, hybrid accounting, and audit process remain in preparation.
