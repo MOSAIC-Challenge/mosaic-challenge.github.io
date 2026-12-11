@@ -26,6 +26,7 @@ If you only need to review content, most pages can be edited without running Jek
 | Announcements | `_data/announcements.yml` |
 | Timeline | `_data/dates.yml` |
 | Organizer profiles | `_data/organizers.yml` |
+| Public utterance JSON contract | `schema.json` |
 | Colors and layout | `assets/css/main.css` |
 | Homepage | `index.html` |
 

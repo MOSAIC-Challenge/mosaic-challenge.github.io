@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mosaic-challenge.org/schema/utterance.json",
+  "title": "MOSAIC challenge utterance",
+  "description": "Minimal shared structure for a single-sentence, single-speaker reference or participant JSON. Cross-file and role-specific rules are enforced by the package validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "utterance_id",
+    "audio",
+    "speaker_id",
+    "language_pair",
+    "text",
+    "tokens"
+  ],
+  "properties": {
+    "utterance_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "audio": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 132,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*\\.[Ww][Aa][Vv]$",
+      "description": "WAV basename only; its stem must equal utterance_id."
+    },
+    "speaker_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "One speaker or predicted speaker cluster for the whole WAV; reuse consistently across files."
+    },
+    "language_pair": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "allOf": [
+          {
+            "type": "string",
+            "pattern": "^[a-z]{3}$"
+          },
+          {
+            "not": {
+              "enum": ["amb", "mul", "und", "zxx"]
+            }
+          }
+        ]
+      },
+      "description": "Canonical unordered pair of lowercase ISO 639-3 language codes."
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display transcript. The tokens array is authoritative for scoring."
+    },
+    "tokens": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/scoring_token"
+      },
+      "description": "Ordered lexical scoring units only; omit punctuation, events, fillers, partial-word markers, noise and silence tags."
+    }
+  },
+  "$defs": {
+    "iso_language": {
+      "type": "string",
+      "pattern": "^[a-z]{3}$",
+      "not": {
+        "enum": ["amb", "mul", "und", "zxx"]
+      }
+    },
+    "exact_language_token": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["token", "language"],
+      "properties": {
+        "token": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "$ref": "#/$defs/iso_language"
+        }
+      }
+    },
+    "ambiguous_reference_token": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["token", "language", "accepted_languages"],
+      "properties": {
+        "token": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "const": "amb"
+        },
+        "accepted_languages": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/iso_language"
+          },
+          "description": "Reference files only. Both values must come from the declared language_pair."
+        }
+      }
+    },
+    "scoring_token": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/exact_language_token"
+        },
+        {
+          "$ref": "#/$defs/ambiguous_reference_token"
+        }
+      ]
+    }
+  }
+}

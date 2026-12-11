@@ -5,7 +5,7 @@ lead: "Three primary tasks share a common view of sentence-level multilingual an
 permalink: /tasks/
 ---
 
-Each task captures a different part of the same speech-processing problem. The descriptions below communicate the intended scientific scope; final formats, labels, and scoring procedures will be released separately.
+Each task captures a different part of the same speech-processing problem. All three outputs are represented in one JSON file per sentence-level WAV.
 
 <div class="task-detail-grid">
   <section class="task-detail">
@@ -34,8 +34,10 @@ The challenge is designed around sentence-level recordings, with one speaker in 
 
 Modular, cascaded, and jointly trained approaches are within the proposed scope. The use and disclosure of external models, data, and services will be governed by the final participation rules.
 
+See [Dataset Format]({{ '/datasets/' | relative_url }}) for the shared utterance structure and token-label rules.
+
 ## Computational efficiency
 
 Computational cost is an additional evaluation dimension for the complete processing pipeline. The organizers are developing a protocol that can describe local CPU use, GPU use, and external API use without treating them as directly interchangeable.
 
-{% include placeholder.html title="Technical specification in preparation" text="The final output schema, participation rules, scoring metrics, efficiency protocol, and validation tools will be published after organizer review." link="/evaluation/" link_label="View evaluation status" %}
+{% include placeholder.html title="Remaining technical details in preparation" text="The shared output schema is now available. Final scoring weights, efficiency protocol, platform instructions, and validation tools will be published after organizer review." link="/evaluation/" link_label="View evaluation status" %}

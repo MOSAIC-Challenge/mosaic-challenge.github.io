@@ -5,14 +5,27 @@ lead: "The organizers are finalizing task metrics, pair-level reporting, computa
 permalink: /evaluation/
 ---
 
-{% include placeholder.html title="Evaluation protocol deferred" text="Metric definitions, aggregation rules, computational categories, cost normalization, tie-breaking, and audit procedures will be published before evaluation begins." %}
+{% include placeholder.html title="Combined ranking details in preparation" text="Task-level metrics and pair-balanced reporting are defined below. Final metric-category weights, computational cost normalization, tie-breaking, and audit procedures will be published before evaluation begins." %}
 
 ## Evaluation dimensions
 
-The planned evaluation has three broad dimensions:
+The evaluation has three broad dimensions:
 
 1. Performance on speaker clustering, language identification, and speech recognition.
 2. Consistency across language pairs, including visibility into weaker-performing pairs.
 3. Computational resources used by the complete inference pipeline.
 
-No scoring formula or ranking weight on this page should be inferred from the preliminary proposal.
+## Pair-balanced reporting
+
+Accuracy-oriented results are calculated separately for every declared language pair. The headline value for each metric is the unweighted macro-average of its pair-level results, so every pair contributes equally regardless of its hours, utterance count, or number of reference events. Pair-level results and overall micro results will also be reported as diagnostics.
+
+## Planned task metrics
+
+- **Speaker clustering:** B-cubed F1. Cluster labels are arbitrary and are compared with reference speakers in a permutation-invariant manner.
+- **Language identification:** token-language results based on aligned lexical scoring units.
+- **Switch points:** precision, recall, and F1 at exact aligned lexical boundaries. There is no plus-or-minus-one-token tolerance.
+- **Speech recognition:** mixed text error after common multilingual normalization.
+
+The scorer will normalize reference and hypothesis text identically. Planned rules include Unicode NFKC normalization, casefolding, punctuation removal, character-like scoring for Han characters and Japanese kana/kanji, and word scoring for other supported scripts. Additional split/merge and number-normalization behavior is still being implemented and tested.
+
+The relative weights of metric categories in any final combined challenge score remain undecided.
