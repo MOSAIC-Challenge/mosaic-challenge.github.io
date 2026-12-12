@@ -5,7 +5,7 @@ lead: "Prepare one schema-compatible JSON prediction for every blind-test WAV an
 permalink: /submission/
 ---
 
-{% include placeholder.html title="Submission platform in preparation" text="The official platform, archive filename, submission limits, validation utility, and computational cost reporting instructions will be published before evaluation begins." link="/dates/" %}
+{% include placeholder.html title="Submission platform in preparation" text="The official platform, archive filename, validation utility, and final computational-cost reporting template will be published before evaluation begins. The submission-attempt and result-visibility rules below are confirmed." link="/dates/" %}
 
 ## Overview
 
@@ -79,12 +79,26 @@ The published JSON Schema checks the common per-file structure. The submission v
 - participant files contain no `amb` tokens; and
 - speaker-cluster identifiers are used consistently across files.
 
-Submissions that fail validation will not be scored until corrected. The organizers plan to provide an automated validator so teams can check structure, filenames, coverage, and language labels before upload.
+Submissions that fail structural, schema, coverage, or task-completeness validation are rejected and receive no score. Missing prediction files, missing task outputs, malformed JSON, schema violations, duplicate or unknown utterance IDs, invalid language labels, and participant-produced `amb` labels are validation failures. The organizers do not insert default predictions or assign a substitute zero score.
+
+A structurally valid prediction that is scientifically wrong is scored normally: incorrect speaker clusters, token languages, switch points, and transcript units reduce the corresponding metrics. The organizers plan to provide an automated validator so teams can check structure, filenames, coverage, and language labels before upload.
+
+## Submission attempts and official entries
+
+- Each team receives five submission attempts per computational category during blind evaluation.
+- An invalid upload is rejected but still consumes one attempt.
+- The best eligible submission from each team is retained as that team's single official result in the applicable category.
+- A team may enter separate complete systems in the CPU, GPU, and API categories.
+- Every category entry must provide all three required task outputs and its own efficiency report.
+
+## Result visibility
+
+During blind evaluation, participants can view only their own results; other teams' results remain hidden. After evaluation closes, the organizers publish preliminary rankings using anonymous team IDs. A team may choose to associate its name and affiliation with its ID for the final public results.
 
 ## Participation requirements
 
 Systems must operate automatically. Participants will be required to disclose external data, pretrained models, services, and other resources, and to provide enough information to support reproducibility checks. Selected submissions may be asked for additional implementation materials.
 
-Participants seeking inclusion on a CPU, GPU, or API accuracy-efficiency leaderboard must also submit a complete self-reported inference-cost record. CPU reports support the calculation of physical core-hours per audio hour; GPU reports support GPU-hours per audio hour; API reports support USD per audio hour. Hybrid systems disclose both local resource use and external API charges, but their category placement remains undecided. Training and fine-tuning costs are reported separately from evaluation-time inference costs.
+Participants seeking inclusion on a CPU, GPU, or API accuracy-efficiency leaderboard must also submit a complete self-reported inference-cost record. CPU reports support the calculation of physical core-hours per audio hour; GPU reports support GPU-hours per audio hour; API reports apply the provider's published list price to reported evaluation usage and support USD per audio hour. Hybrid systems disclose both local resource use and external API charges, but their category placement remains undecided. Training and fine-tuning costs are reported separately from evaluation-time inference costs.
 
-The complete participation rules, platform procedure, cost-report template, submission limits, hardware normalization, hybrid accounting, and audit process remain in preparation.
+The platform procedure, final cost-report template, hybrid accounting, and audit process remain in preparation.

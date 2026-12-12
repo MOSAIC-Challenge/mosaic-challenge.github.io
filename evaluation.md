@@ -5,7 +5,7 @@ lead: "MOSAIC gives every evaluated language equal weight in accuracy and ranks 
 permalink: /evaluation/
 ---
 
-{% include placeholder.html title="Accuracy and core efficiency protocol confirmed" text="The accuracy components, language weighting, task weights, participant-reported CPU/GPU/API measures, and ranking formula below are confirmed. Hybrid-system accounting, multiple-category entry rules, submission limits, and audit thresholds remain in preparation." %}
+{% include placeholder.html title="Accuracy and core efficiency protocol confirmed" text="The accuracy components, language weighting, task weights, participant-reported CPU/GPU/API measures, category definitions, and ranking formula below are confirmed. Hybrid-system accounting, the final reporting template, and audit thresholds remain in preparation." %}
 
 ## Evaluation dimensions
 
@@ -155,6 +155,18 @@ If the systems remain identical after these comparisons, they receive a shared f
 
 Efficiency measurements are participant-reported and cover the complete processing of the evaluation audio, including preprocessing, inference, and postprocessing. Teams must retain enough hardware, runtime, usage, and billing information to support their reports.
 
+### Category definitions
+
+- **CPU:** the inference pipeline uses no GPU and no external inference API.
+- **GPU:** GPU inference is permitted; CPU preprocessing and postprocessing are permitted. External inference APIs are not permitted.
+- **API:** an external inference API is used; ordinary local formatting and file handling are permitted.
+
+A team may enter separate systems in multiple categories. Each category entry requires its own complete predictions and self-reported efficiency record, and only one official result per team is retained in each category. Hybrid systems that combine local model inference with external inference APIs remain subject to the unresolved hybrid policy below.
+
+### Measurement boundary
+
+Measured evaluation-time work includes model loading, preprocessing, inference, postprocessing, writing the final prediction JSON files, and any API retries or failed requests. Installation, model downloading, training, fine-tuning, and manual development time are excluded.
+
 ### CPU
 
 **CPU efficiency = (runtime hours × physical CPU cores used) / evaluation-audio hours**
@@ -171,7 +183,7 @@ The unit is GPU-hours per audio hour. If multiple GPUs operate for the full run,
 
 **API efficiency = total evaluation-time API cost / evaluation-audio hours**
 
-The unit is USD per audio hour. Teams report the provider, model or service version, pricing tier, usage units or request totals, evaluation-time charges, currency information, and any local preprocessing or postprocessing resources.
+The unit is USD per audio hour. Cost is calculated from the provider's published list price for the reported evaluation-time usage; free credits, private discounts, and taxes do not alter the ranked cost. Teams report the provider, model or service version, pricing tier, usage units or request totals, applicable published prices, currency information, and any local formatting or file-handling resources.
 
 ### Hybrid systems
 
@@ -183,4 +195,4 @@ Training and fine-tuning costs are reported separately and do not count toward t
 
 Eligible submissions must provide all three task outputs for every required test utterance, disclose external resources, and submit a complete cost report. Organizers may audit finalists and randomly sampled submissions. Systems that cannot reproduce their reported results or costs within the published verification criteria may be excluded from award consideration.
 
-Multiple-category entry rules, the final cost-report template, hybrid-system category assignment and accounting, and audit thresholds remain preliminary and will be published before the challenge opens.
+The final cost-report template, hybrid-system category assignment and accounting, and audit thresholds remain preliminary and will be published before the challenge opens.

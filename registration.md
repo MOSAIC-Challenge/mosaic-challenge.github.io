@@ -9,7 +9,7 @@ Please submit one registration form per team. The person named as the primary co
 
 <p><a class="button" href="{{ site.data.challenge.links.registration }}">Register your team <span aria-hidden="true">↗</span></a></p>
 
-The form asks for the primary contact, team name, affiliation, and expected computational category. The category selection is preliminary and may be updated under the final participation rules.
+The form asks for the primary contact, team name, affiliation, and expected computational category. The initial category selection may be updated: a team may later submit separate complete CPU, GPU, and API systems.
 
 ## Unified participation requirement
 
