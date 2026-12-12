@@ -87,6 +87,33 @@ The scorer applies the same deterministic normalization to references and predic
 
 Numbers are scored in the lexical form submitted: automatic multilingual conversion between digits and spoken number words is not applied. The JSON `tokens` array is authoritative for scoring; the `text` field remains the human-readable transcript.
 
+## Worked accuracy example
+
+Consider an evaluation with three languages. After language-level scoring, a system receives:
+
+| Language | Speaker B-cubed F1 | Token F1 | Switch-point F1 | MER | Transcription accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 0.90 | 0.90 | 0.80 | 0.10 | 0.90 |
+| B | 0.80 | 0.80 | 0.70 | 0.20 | 0.80 |
+| C | 0.70 | 0.70 | 0.60 | 0.30 | 0.70 |
+
+First, each measure is macro-averaged across languages:
+
+- **Speaker-clustering score:** `(0.90 + 0.80 + 0.70) / 3 = 0.80`
+- **Token F1:** `(0.90 + 0.80 + 0.70) / 3 = 0.80`
+- **Switch-point F1:** `(0.80 + 0.70 + 0.60) / 3 = 0.70`
+- **Transcription score:** `(0.90 + 0.80 + 0.70) / 3 = 0.80`
+
+The language-identification score combines its two measures equally:
+
+**Language-identification score = 0.50 × 0.80 + 0.50 × 0.70 = 0.75**
+
+Finally, the three required task scores receive equal weight:
+
+**Overall accuracy = (0.80 + 0.75 + 0.80) / 3 = 0.7833, or 78.33%**
+
+The different numbers of recordings or tokens available for languages A, B, and C do not alter their equal weight in this calculation.
+
 ## Leaderboards and ranking
 
 MOSAIC has one main accuracy leaderboard and three category-specific accuracy-efficiency leaderboards. The main leaderboard ranks all eligible systems solely by their overall language-balanced accuracy. CPU, GPU, and API systems receive separate category rankings and are not compared directly for efficiency.
