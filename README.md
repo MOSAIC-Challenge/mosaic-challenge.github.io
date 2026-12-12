@@ -4,6 +4,9 @@ Official website source for **MOSAIC Challenge: Mixed-language Open Speech - Acc
 
 The site is built with Jekyll for GitHub Pages. Scientific content is written in Markdown, while frequently updated information is stored in YAML under `_data/`.
 
+- Live site: <https://mosaic-challenge.github.io/>
+- Public repository: <https://github.com/MOSAIC-Challenge/mosaic-challenge.github.io>
+
 ## Local preview
 
 Requirements: Ruby, Bundler, and the GitHub Pages gem.
@@ -15,7 +18,7 @@ bundle exec jekyll serve --livereload
 
 Open <http://127.0.0.1:4000/>.
 
-If you only need to review content, most pages can be edited without running Jekyll. GitHub Pages will build the site after deployment is enabled by a repository administrator.
+If you only need to review content, most pages can be edited without running Jekyll. GitHub Pages automatically builds and deploys changes pushed to the default branch.
 
 ## Common updates
 
@@ -36,15 +39,15 @@ Dates currently reflect the working schedule in the challenge proposal and are l
 ## Content policy
 
 - Describe MOSAIC as **pre-selected** for Interspeech 2027 until final programme inclusion is confirmed.
-- Do not publish unconfirmed dataset totals, scoring formulas, evaluation rules, registration links, or baseline results.
+- Do not publish unconfirmed dataset totals, scoring formulas, evaluation rules, or baseline results.
 - Do not add confidential correspondence, prospective participant lists, reviewer lists, or private evaluation materials.
 - Keep participant-facing content concise and link to a dedicated page for technical detail.
 
 ## Deployment
 
-The repository is intentionally kept private during development. Do not change repository visibility, enable GitHub Pages, or push changes without explicit organizer approval.
+The repository is public and GitHub Pages deploys the site from the default branch. Changes intended for publication should be reviewed, committed, and pushed to `main`. Verify the resulting deployment at <https://mosaic-challenge.github.io/>.
 
-When publication is approved, configure GitHub Pages to deploy from the repository's default branch. The site is designed for the root URL `https://mosaic-challenge.github.io/`.
+Do not change repository visibility, Pages settings, or the publication workflow without organizer approval.
 
 ## Accessibility checks
 
