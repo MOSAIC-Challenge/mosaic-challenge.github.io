@@ -5,7 +5,7 @@ lead: "MOSAIC gives every evaluated language equal weight in accuracy and ranks 
 permalink: /evaluation/
 ---
 
-{% include placeholder.html title="Preliminary evaluation design" text="The task metrics, equal weighting of evaluated languages, rank-based 75% accuracy / 25% efficiency formula, and category-specific cost units below describe the current evaluation design. Task-score aggregation, hybrid-system accounting, tie-breaking, and audit thresholds will be finalized before evaluation begins." %}
+{% include placeholder.html title="Accuracy protocol confirmed; efficiency protocol in progress" text="The accuracy components, equal language weighting, and task weights below are the confirmed scoring design. Hybrid-system accounting, hardware reporting, tie-breaking, and audit thresholds will be finalized before evaluation begins." %}
 
 ## Evaluation dimensions
 
@@ -21,25 +21,71 @@ All three accuracy tasks are mandatory and are evaluated together. MOSAIC does n
 
 Each accuracy metric is calculated separately for every evaluated language and then macro-averaged across languages. Every language therefore has one equal share of the final accuracy result, regardless of its audio duration, number of utterances, number of tokens, or frequency in the test set. In effect, each language has one equal vote in the accuracy calculation.
 
-Language-pair results and overall micro-averaged results will also be reported as diagnostics, but they do not change the equal-language weighting of the headline accuracy score. The final scorer will document how bilingual and code-switched examples contribute to each language-specific result.
+Language-pair results and overall micro-averaged results will also be reported as diagnostics, but they do not change the equal-language weighting of the headline accuracy score. Code-switched examples contribute to the summaries for each reference language present in the recording.
+
+The three required task scores receive equal weight:
+
+**Overall accuracy = (speaker-clustering score + language-identification score + transcription score) / 3**
+
+Speaker clustering, language identification, and transcription therefore each contribute one third of overall accuracy.
 
 ## Blind-test scoring
 
 Participants receive the test WAV files and the release manifest, but not the reference JSON files. A valid submission contains exactly one same-stem JSON prediction for every test WAV. Predictions are matched to the private references by `utterance_id` after schema and package-level validation.
 
-Participant language labels must always be a concrete best guess from the file's declared language pair. Participant submissions may not use `amb`. A private reference may label a token `amb` when its language identity cannot be resolved reliably between the two declared languages. For that aligned token, either language listed in the reference token's `accepted_languages` field is scored as correct. An `amb` reference does not create or bridge a switch point.
+Participant language labels must always be a concrete best guess from the file's declared language pair. Participant submissions may not use `amb`. A private reference may label a token `amb` when its language identity cannot be resolved reliably between the declared languages. For that aligned token, any submitted language belonging to the file's declared language pair receives full token credit. Its scoring weight is divided equally among the declared languages, so the participant's choice cannot shift language weights. An `amb` reference does not create or bridge a switch point, and boundaries adjacent to it are excluded from switch-point scoring.
 
-## Planned task metrics
+## Accuracy components
 
-| Task | Primary metric | Secondary reporting |
+| Task | Confirmed score | Share of overall accuracy |
 | --- | --- | --- |
-| Speaker clustering | B-cubed F1 | Seen-speaker identification accuracy, where applicable. |
-| Language identification | Token-level macro-F1 | Token-language accuracy and switch-point precision, recall, and F1. |
-| Speech recognition | Mixed error rate (MER) | Per-language token error rate and recognition errors near switch points. |
+| Speaker clustering | Language-balanced B-cubed F1 | 1/3 |
+| Language identification | 50% language-balanced token F1 + 50% language-balanced switch-point F1 | 1/3 |
+| Speech recognition | Language-balanced transcription accuracy derived from Mixed Error Rate (MER) | 1/3 |
 
-Speaker-cluster labels are arbitrary and are compared with reference speakers in a permutation-invariant manner. Language-identification scoring uses aligned lexical units, including the reference-only `amb` handling described above. Switch points must match the exact aligned lexical boundary; there is no plus-or-minus-one-token tolerance.
+### Speaker clustering
 
-The scorer will normalize reference and hypothesis text identically. Planned rules include Unicode NFKC normalization, casefolding, punctuation removal, character-like scoring for Han characters and Japanese kana/kanji, and word scoring for other supported scripts. Additional split/merge and number-normalization behavior is still being implemented and tested.
+Speaker-cluster labels are arbitrary: participants may use any identifiers as long as they are reused consistently. For each recording, B-cubed precision measures how much of its predicted cluster belongs to its reference speaker, while B-cubed recall measures how much of the reference speaker's complete cluster was recovered.
+
+The recording-level values are calculated against the global predicted and reference clusterings. They are then averaged within each reference language present in the recording, converted to one B-cubed F1 per language, and macro-averaged across languages. A code-switched recording contributes to each reference-language summary in which it appears.
+
+### Language identification
+
+Token-level F1 is calculated from aligned lexical units separately for every language and macro-averaged across languages. Switch-point precision, recall, and F1 use exact aligned token boundaries: a predicted switch is correct only when it occurs at the same boundary as the reference switch. There is no plus-or-minus-one-token tolerance.
+
+Both results contribute equally:
+
+**Language-identification score = 0.50 × token F1 + 0.50 × switch-point F1**
+
+Each result is language-balanced before the two are combined. Because language identification contributes one third of overall accuracy, token F1 and switch-point F1 each contribute one sixth of overall accuracy.
+
+### Speech transcription
+
+For each language, Mixed Error Rate is calculated as:
+
+**MER = (substitutions + deletions + insertions) / reference scoring units**
+
+The higher-is-better language score is:
+
+**Transcription accuracy = max(0, 1 − MER)**
+
+Substitutions and deletions are assigned to the reference unit's language. An insertion beside one language is assigned to that language; an insertion exactly at a switch boundary is divided equally between the adjacent languages. A reference `amb` unit is divided equally among the file's declared languages. The final transcription score is the unweighted mean of the resulting language-level transcription accuracies.
+
+### Text normalization
+
+The scorer applies the same deterministic normalization to references and predictions:
+
+- Unicode NFKC normalization and Unicode casefolding;
+- whitespace normalization;
+- sentence-punctuation removal;
+- removal of internal apostrophes without splitting the word;
+- conversion of hyphens and dashes to spaces;
+- preservation of diacritics;
+- exclusion of laughter, noise, silence, fillers, partial-word markers, timestamps, and annotation tags;
+- character-level units for Han characters and Japanese kana/kanji; and
+- word-level units for space-delimited writing systems, including Latin text embedded in CJK speech.
+
+Numbers are scored in the lexical form submitted: automatic multilingual conversion between digits and spoken number words is not applied. The JSON `tokens` array is authoritative for scoring; the `text` field remains the human-readable transcript.
 
 ## Leaderboards and ranking
 

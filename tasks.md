@@ -40,4 +40,4 @@ See the [Submission Guidelines]({{ '/submission/' | relative_url }}) for the sha
 
 Computational cost is an additional evaluation dimension for the complete processing pipeline. The organizers are developing a protocol that can describe local CPU use, GPU use, and external API use without treating them as directly interchangeable.
 
-{% include placeholder.html title="Remaining technical details in preparation" text="The shared output schema is now available. Final scoring weights, efficiency protocol, platform instructions, and validation tools will be published after organizer review." link="/evaluation/" link_label="View evaluation status" %}
+{% include placeholder.html title="Remaining technical details in preparation" text="The shared output schema and accuracy-component weights are now available. The efficiency protocol, platform instructions, and validation tools will be published after organizer review." link="/evaluation/" link_label="View evaluation details" %}
