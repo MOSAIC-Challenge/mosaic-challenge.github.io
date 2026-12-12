@@ -11,11 +11,18 @@ permalink: /datasets/
 
 The current pool brings together sentence-level multilingual and code-switched speech in the common MOSAIC WAV/JSON format. Constituent source-level composition is intentionally not published at this stage. The aggregate statistics below have been validated against the current internal build reports.
 
-| Metric | Current dataset |
-| --- | ---: |
-{% for metric in site.data.dataset.metrics %}
-| {{ metric.label }} | {{ metric.value }} |
-{% endfor %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">Metric</th><th scope="col">Current dataset</th></tr>
+    </thead>
+    <tbody>
+      {% for metric in site.data.dataset.metrics %}
+      <tr><td>{{ metric.label }}</td><td>{{ metric.value }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
 
 Detected code-switching reflects the current token-language annotations. All figures remain provisional until the remaining planned data are integrated and the bilingual evaluation audit is complete.
 
