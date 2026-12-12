@@ -85,6 +85,6 @@ Submissions that fail validation will not be scored until corrected. The organiz
 
 Systems must operate automatically. Participants will be required to disclose external data, pretrained models, services, and other resources, and to provide enough information to support reproducibility checks. Selected submissions may be asked for additional implementation materials.
 
-Participants seeking inclusion on a CPU, GPU, or API accuracy-efficiency leaderboard must also submit a complete inference-cost report. CPU and GPU reports include processing time and hardware specifications; API reports include actual billed charges, provider information, and usage logs. Hybrid systems disclose both local resource use and external API charges. Training and fine-tuning costs are reported separately from evaluation-time inference costs.
+Participants seeking inclusion on a CPU, GPU, or API accuracy-efficiency leaderboard must also submit a complete self-reported inference-cost record. CPU reports support the calculation of physical core-hours per audio hour; GPU reports support GPU-hours per audio hour; API reports support USD per audio hour. Hybrid systems disclose both local resource use and external API charges, but their category placement remains undecided. Training and fine-tuning costs are reported separately from evaluation-time inference costs.
 
 The complete participation rules, platform procedure, cost-report template, submission limits, hardware normalization, hybrid accounting, and audit process remain in preparation.

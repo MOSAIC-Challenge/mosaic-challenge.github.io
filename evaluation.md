@@ -5,7 +5,7 @@ lead: "MOSAIC gives every evaluated language equal weight in accuracy and ranks 
 permalink: /evaluation/
 ---
 
-{% include placeholder.html title="Accuracy protocol confirmed; efficiency protocol in progress" text="The accuracy components, equal language weighting, and task weights below are the confirmed scoring design. Hybrid-system accounting, hardware reporting, tie-breaking, and audit thresholds will be finalized before evaluation begins." %}
+{% include placeholder.html title="Accuracy and core efficiency protocol confirmed" text="The accuracy components, language weighting, task weights, participant-reported CPU/GPU/API measures, and ranking formula below are confirmed. Hybrid-system accounting, multiple-category entry rules, submission limits, and audit thresholds remain in preparation." %}
 
 ## Evaluation dimensions
 
@@ -134,16 +134,48 @@ The final rank score is:
 
 **R = 0.75 × accuracy rank + 0.25 × efficiency rank**
 
-Systems are ordered by this value from lowest to highest; the lowest value receives final rank 1 in its category. The published tables will show raw accuracy, raw inference cost, both component ranks, the weighted rank score, and the final category rank. The final tie-breaking procedure will be published before evaluation begins.
+Systems are ordered by this value from lowest to highest; the lowest value receives final rank 1 in its category. The published tables will show raw accuracy, raw inference cost, both component ranks, the weighted rank score, and the final category rank. Ties follow the accuracy-first rules below.
+
+## Tie handling
+
+Accuracy takes priority when ranking values tie. Calculations use full unrounded values even when the public table displays rounded percentages or costs.
+
+On the main accuracy leaderboard, systems are ordered first by unrounded overall accuracy. If overall accuracy is exactly equal, the computational-category preference is **CPU, then API, then GPU**. If all applicable accuracy and resource measures remain identical, systems share the rank.
+
+Within a CPU, GPU, or API category board, a tie in the weighted final rank score is resolved by:
+
+1. better accuracy rank;
+2. higher unrounded overall accuracy;
+3. better efficiency rank; and
+4. lower unrounded resource use or API cost.
+
+If the systems remain identical after these comparisons, they receive a shared final rank. Submission time is not an official tie-breaker.
 
 ## Cost-measurement protocol
 
-Cost reporting covers the complete processing of the evaluation audio, including preprocessing, inference, and postprocessing:
+Efficiency measurements are participant-reported and cover the complete processing of the evaluation audio, including preprocessing, inference, and postprocessing. Teams must retain enough hardware, runtime, usage, and billing information to support their reports.
 
-- **CPU submissions** report processing time and hardware specifications; cost is summarized as CPU core-hours per audio hour.
-- **GPU submissions** report processing time and hardware specifications; cost is summarized as GPU-hours per audio hour.
-- **API submissions** report actual billed charges, provider information, and usage logs; cost is summarized as USD per audio hour.
-- **Hybrid systems** disclose both local resource use and external API charges. Their final accounting procedure remains in preparation.
+### CPU
+
+**CPU efficiency = (runtime hours × physical CPU cores used) / evaluation-audio hours**
+
+The unit is CPU core-hours per audio hour. Teams report the CPU model, physical cores and threads used, RAM, operating system, runtime, batch size, peak memory, and software/model versions.
+
+### GPU
+
+**GPU efficiency = total runtime hours across all GPUs used / evaluation-audio hours**
+
+The unit is GPU-hours per audio hour. If multiple GPUs operate for the full run, each device's runtime is included. Teams report each GPU model, device count, memory, runtime, batch size, peak GPU memory, supporting CPU/RAM, and software/model versions. GPU models are disclosed alongside the self-reported measurement.
+
+### API
+
+**API efficiency = total evaluation-time API cost / evaluation-audio hours**
+
+The unit is USD per audio hour. Teams report the provider, model or service version, pricing tier, usage units or request totals, evaluation-time charges, currency information, and any local preprocessing or postprocessing resources.
+
+### Hybrid systems
+
+Systems combining local model inference with external inference APIs must disclose both forms of resource use. Their category placement and combined efficiency accounting remain undecided; hybrid systems are not yet guaranteed eligibility for a CPU, GPU, or API category ranking.
 
 Training and fine-tuning costs are reported separately and do not count toward the inference-efficiency score.
 
@@ -151,4 +183,4 @@ Training and fine-tuning costs are reported separately and do not count toward t
 
 Eligible submissions must provide all three task outputs for every required test utterance, disclose external resources, and submit a complete cost report. Organizers may audit finalists and randomly sampled submissions. Systems that cannot reproduce their reported results or costs within the published verification criteria may be excluded from award consideration.
 
-Detailed hardware reporting, hybrid-system category assignment and cost accounting, tie-breaking, and audit thresholds remain preliminary and will be published before the challenge opens.
+Multiple-category entry rules, the final cost-report template, hybrid-system category assignment and accounting, and audit thresholds remain preliminary and will be published before the challenge opens.
