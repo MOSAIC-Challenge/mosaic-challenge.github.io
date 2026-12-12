@@ -1,23 +1,27 @@
 ---
 title: Evaluation Plan
 kicker: Resources
-lead: "MOSAIC combines task accuracy, consistency across language pairs, and computational efficiency while keeping CPU, GPU, and API systems in separate cost categories."
+lead: "MOSAIC gives every evaluated language equal weight in accuracy and ranks computational efficiency separately for CPU, GPU, and API systems."
 permalink: /evaluation/
 ---
 
-{% include placeholder.html title="Preliminary evaluation design" text="The task metrics, 75% accuracy / 25% efficiency weighting, and category-specific cost units below come from the current challenge proposal. Accuracy-component weights, cost normalization, hybrid-system accounting, tie-breaking, and audit thresholds will be finalized before evaluation begins." %}
+{% include placeholder.html title="Preliminary evaluation design" text="The task metrics, equal weighting of evaluated languages, rank-based 75% accuracy / 25% efficiency formula, and category-specific cost units below describe the current evaluation design. Task-score aggregation, hybrid-system accounting, tie-breaking, and audit thresholds will be finalized before evaluation begins." %}
 
 ## Evaluation dimensions
 
 The evaluation has three broad dimensions:
 
 1. Performance on speaker clustering, language identification, and speech recognition.
-2. Consistency across language pairs, including visibility into weaker-performing pairs.
+2. Balanced performance across languages, with every evaluated language contributing equally to final accuracy.
 3. Computational resources used by the complete inference pipeline.
 
-## Pair-balanced reporting
+All three accuracy tasks are mandatory and are evaluated together. MOSAIC does not have separate task-entry tracks: a system must provide speaker-clustering, token-level language-identification, and speech-recognition outputs for the complete test set to receive an official ranking.
 
-Accuracy-oriented results are calculated separately for every declared language pair. The headline value for each metric is the unweighted macro-average of its pair-level results, so every pair contributes equally regardless of its hours, utterance count, or number of reference events. Pair-level results and overall micro results will also be reported as diagnostics.
+## Language-balanced accuracy
+
+Each accuracy metric is calculated separately for every evaluated language and then macro-averaged across languages. Every language therefore has one equal share of the final accuracy result, regardless of its audio duration, number of utterances, number of tokens, or frequency in the test set. In effect, each language has one equal vote in the accuracy calculation.
+
+Language-pair results and overall micro-averaged results will also be reported as diagnostics, but they do not change the equal-language weighting of the headline accuracy score. The final scorer will document how bilingual and code-switched examples contribute to each language-specific result.
 
 ## Blind-test scoring
 
@@ -39,20 +43,25 @@ The scorer will normalize reference and hypothesis text identically. Planned rul
 
 ## Leaderboards and ranking
 
-MOSAIC plans one main accuracy leaderboard and three separate accuracy-efficiency leaderboards. The main leaderboard ranks all eligible systems solely by accuracy. CPU, GPU, and API systems are ranked within their own computational categories and are not compared directly across categories.
+MOSAIC has one main accuracy leaderboard and three category-specific accuracy-efficiency leaderboards. The main leaderboard ranks all eligible systems solely by their overall language-balanced accuracy. CPU, GPU, and API systems receive separate category rankings and are not compared directly for efficiency.
 
-| Leaderboard | Ranking criterion | Cost measurement |
+| Leaderboard | Component ranks | Efficiency measurement |
 | --- | --- | --- |
-| Main accuracy | 100% accuracy | Cost is not included. |
-| CPU | 75% accuracy + 25% efficiency | CPU core-hours per audio hour. |
-| GPU | 75% accuracy + 25% efficiency | GPU-hours per audio hour. |
-| API | 75% accuracy + 25% efficiency | USD per audio hour. |
+| Main accuracy | Overall accuracy rank only | Cost is reported but does not affect placement. |
+| CPU | 75% category accuracy rank + 25% category efficiency rank | CPU core-hours per audio hour. |
+| GPU | 75% category accuracy rank + 25% category efficiency rank | GPU-hours per audio hour. |
+| API | 75% category accuracy rank + 25% category efficiency rank | USD per audio hour. |
 
-For each computational category, the proposed ranking score is:
+Within each computational category, systems first receive two rank numbers:
 
-**S = 0.75A + 0.25E**
+1. **Accuracy rank:** systems are ordered by overall language-balanced accuracy, with rank 1 assigned to the highest accuracy.
+2. **Efficiency rank:** systems are ordered by the applicable inference-cost measure, with rank 1 assigned to the most efficient eligible system.
 
-Here, **A** is the normalized overall accuracy score and **E** is the normalized computational-efficiency score within the applicable category. The final accuracy-component weights and exact mapping from measured cost to the efficiency score will be published before evaluation begins.
+The final rank score is:
+
+**R = 0.75 × accuracy rank + 0.25 × efficiency rank**
+
+Systems are ordered by this value from lowest to highest; the lowest value receives final rank 1 in its category. The published tables will show raw accuracy, raw inference cost, both component ranks, the weighted rank score, and the final category rank. The final tie-breaking procedure will be published before evaluation begins.
 
 ## Cost-measurement protocol
 
@@ -67,6 +76,6 @@ Training and fine-tuning costs are reported separately and do not count toward t
 
 ## Eligibility and reproducibility
 
-Eligible submissions must provide predictions for all required test utterances, disclose external resources, and submit a complete cost report. Organizers may audit finalists and randomly sampled submissions. Systems that cannot reproduce their reported results or costs within the published verification criteria may be excluded from award consideration.
+Eligible submissions must provide all three task outputs for every required test utterance, disclose external resources, and submit a complete cost report. Organizers may audit finalists and randomly sampled submissions. Systems that cannot reproduce their reported results or costs within the published verification criteria may be excluded from award consideration.
 
-Detailed hardware normalization, hybrid-system cost accounting, statistical tie-breaking, and audit thresholds remain preliminary and will be published before the challenge opens.
+Detailed hardware reporting, hybrid-system category assignment and cost accounting, tie-breaking, and audit thresholds remain preliminary and will be published before the challenge opens.

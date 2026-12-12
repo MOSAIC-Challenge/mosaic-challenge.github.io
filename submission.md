@@ -11,6 +11,8 @@ permalink: /submission/
 
 Participating teams will receive all blind-test WAV files and a release manifest, but not the reference JSON files. Teams must submit exactly one same-stem JSON prediction for every test WAV. Predictions are matched to the organizers' private references by `utterance_id` after structural and package-level validation.
 
+Each prediction must contain all three required outputs: a speaker-cluster assignment, token-level language labels, and the speech transcript. Teams cannot select a subset of tasks, and partial-task submissions are not eligible for an official ranking.
+
 No audio files should be returned with a submission. The final archive structure and platform-specific packaging instructions will be added here when the submission platform is confirmed.
 
 ## Required prediction files
@@ -69,6 +71,7 @@ Private references may use `amb` when a spoken token's language identity cannot 
 The published JSON Schema checks the common per-file structure. The submission validator will additionally require that:
 
 - every expected test WAV has exactly one prediction JSON;
+- every prediction contains all three required task outputs;
 - there are no missing or extra utterances;
 - WAV, JSON, and `utterance_id` stems agree;
 - every language label belongs to the declared pair;

@@ -1,11 +1,11 @@
 ---
 title: Challenge Tasks
 kicker: Scientific scope
-lead: "Three primary tasks share a common view of sentence-level multilingual and code-switched speech."
+lead: "Every MOSAIC system must complete three connected tasks together for sentence-level multilingual and code-switched speech."
 permalink: /tasks/
 ---
 
-Each task captures a different part of the same speech-processing problem. All three outputs are represented in one JSON file per sentence-level WAV.
+MOSAIC is one unified challenge rather than a menu of independent tracks. Every participating system must complete speaker clustering, token-level language identification, and speech recognition at the same time. Partial-task entries are not eligible for an official accuracy or category ranking. All three outputs are represented together in one JSON file per sentence-level WAV.
 
 <div class="task-detail-grid">
   <section class="task-detail">
