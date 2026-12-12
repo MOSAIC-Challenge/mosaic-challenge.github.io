@@ -201,6 +201,6 @@ Complete exactly one category section (`cpu`, `gpu`, or `api`) for each report. 
 
 ## Eligibility and reproducibility
 
-Eligible submissions must provide all three task outputs for every required test utterance, disclose external resources, and submit a complete cost report. Organizers may audit finalists and randomly sampled submissions. Systems that cannot reproduce their reported results or costs within the published verification criteria may be excluded from award consideration.
+Eligible submissions must provide all three task outputs for every required test utterance, disclose external resources, and submit a complete cost report. Organizers may audit top-ranked and randomly sampled submissions. Systems that cannot substantiate their reported results or costs within the published verification criteria may be excluded from the official rankings and published challenge results.
 
 Hybrid-system category assignment and accounting, field-level refinements to the reporting template, and audit thresholds remain preliminary and will be published before the challenge opens.
