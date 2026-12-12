@@ -1,0 +1,18 @@
+status: "Current internal candidate pool"
+status_note: "Additional planned data, final filtering, licensing review, evaluation audit, and split construction remain in progress. These figures will change before release."
+metrics:
+  - label: "Language pairs"
+    value: "29"
+  - label: "Total duration"
+    value: "55.14 hours"
+  - label: "Utterances"
+    value: "50,534"
+  - label: "Distinct speaker IDs"
+    value: "319"
+  - label: "Utterances with detected within-utterance code-switching"
+    value: "9,587"
+  - label: "Language pairs with detected code-switching"
+    value: "18"
+split:
+  target: "Approximately 80% training and 20% blind test"
+  note: "The split will be speaker-disjoint and language-aware: no speaker will occur in both partitions, and selected language conditions will be held out from training to test generalization. Exact counts may shift to preserve these constraints."

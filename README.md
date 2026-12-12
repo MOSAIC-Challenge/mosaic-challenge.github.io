@@ -28,6 +28,7 @@ If you only need to review content, most pages can be edited without running Jek
 | Navigation | `_data/navigation.yml` |
 | Announcements | `_data/announcements.yml` |
 | Timeline | `_data/dates.yml` |
+| Dataset status and aggregate metrics | `_data/dataset.yml` |
 | Organizer profiles | `_data/organizers.yml` |
 | Public utterance JSON contract | `schema.json` |
 | Efficiency-report template | `assets/templates/mosaic-efficiency-report-template.yml` |

@@ -1,25 +1,44 @@
 ---
 title: Dataset Download
 kicker: Resources
-lead: "This page will provide the official MOSAIC training, development, and blind-test packages when the frozen release is ready."
+lead: "A multilingual and code-switched speech collection with aligned speaker, token-language, and transcription annotations."
 permalink: /datasets/
 ---
 
-{% include placeholder.html title="Dataset release in preparation" text="The dataset is still undergoing final filtering, licensing review, split construction, and validation. Download links, checksums, frozen composition statistics, and package sizes will be published here when confirmed." %}
+{% include placeholder.html title="Dataset release in preparation" text=site.data.dataset.status_note %}
+
+## Current candidate pool
+
+The current pool brings together sentence-level multilingual and code-switched speech in the common MOSAIC WAV/JSON format. Constituent source-level composition is intentionally not published at this stage. The aggregate statistics below have been validated against the current internal build reports.
+
+| Metric | Current dataset |
+| --- | ---: |
+{% for metric in site.data.dataset.metrics %}
+| {{ metric.label }} | {{ metric.value }} |
+{% endfor %}
+
+Detected code-switching reflects the current token-language annotations. All figures remain provisional until the remaining planned data are integrated and the bilingual evaluation audit is complete.
+
+## Planned train/test split
+
+**Target:** {{ site.data.dataset.split.target }}.
+
+{{ site.data.dataset.split.note }}
+
+Training data will include audio and reference JSON annotations. Blind-test audio will be released without its private reference JSON; participants will submit predictions in the same schema-compatible format for scoring.
 
 ## Release components
 
-MOSAIC will publish separate packages for the following splits:
+MOSAIC plans separate packages for the following splits:
 
 | Split | Audio | Reference JSON | Intended use |
 | --- | --- | --- | --- |
-| Training | Included | Included | System development and training. |
-| Development | Included | Included | Local validation and scorer testing. |
+| Training | Included | Included | System training and local development. |
 | Blind test | Included | Withheld | Final predictions submitted for private scoring. |
 
-Each release will be accompanied by a manifest identifying its version, split, utterance IDs, audio basenames, and declared language pairs. Training and development packages will include the corresponding reference JSON files. The organizers will retain the blind-test reference JSON files privately.
+Each release will be accompanied by a manifest identifying its version, split, utterance IDs, audio basenames, and declared language pairs. The training package will include the corresponding reference JSON files. The organizers will retain the blind-test reference JSON files privately.
 
-## Composition and size
+## Final composition and package size
 
 The final dataset summary will report, for every split and language pair:
 
@@ -31,7 +50,7 @@ The final dataset summary will report, for every split and language pair:
 - source and license information; and
 - known limitations or exclusions.
 
-These values are deliberately not estimated from the working collection. They will be added only after the release is frozen and the published archives have been measured.
+The current aggregate table is a progress snapshot. Split-specific values, archive sizes, and checksums will be added only after the release is frozen and the published packages have been measured.
 
 ## Download and verification
 
@@ -41,7 +60,7 @@ After downloading, participants should verify the checksum before extracting the
 
 ## Data organization
 
-Release packages will group utterances by their declared language pair. Each training or development utterance will have a same-stem WAV and reference JSON file. The blind-test package will contain the WAV files and manifest but not the private references.
+Release packages will group utterances by their declared language pair. Each training utterance will have a same-stem WAV and reference JSON file. The blind-test package will contain the WAV files and manifest but not the private references.
 
 The JSON fields, token conventions, participant output structure, and validation requirements are documented in the [Submission Guidelines]({{ '/submission/' | relative_url }}). The machine-readable [JSON Schema]({{ '/schema.json' | relative_url }}) defines the common per-utterance structure.
 
