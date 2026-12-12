@@ -1,0 +1,120 @@
+# MOSAIC efficiency report template
+# Draft version 0.1 — complete one report for each submitted system and category.
+# Use null when a requested value is unavailable and explain why under notes.
+# Complete exactly one of the cpu, gpu, or api sections; leave fields in the unused sections null.
+
+report_version: "0.1"
+team:
+  team_id: null
+  team_name: null
+  primary_contact_email: null
+
+submission:
+  submission_id: null
+  system_name: null
+  category: null # cpu, gpu, or api
+  evaluation_release: null
+  run_date_utc: null # YYYY-MM-DD
+
+evaluation_data:
+  utterance_count: null
+  audio_duration_seconds: null
+
+timing:
+  total_runtime_seconds: null
+  batch_size: null
+  included_stages:
+    model_loading: true
+    preprocessing: true
+    inference: true
+    postprocessing: true
+    json_writing: true
+    api_retries_and_failed_requests: true
+  excluded_stages:
+    installation: true
+    model_downloading: true
+    training: true
+    fine_tuning: true
+    manual_development: true
+
+system_environment:
+  operating_system: null
+  architecture: null
+  software:
+    - name: null
+      version: null
+  models:
+    - name: null
+      version_or_revision: null
+      source: null
+  code_commit: null
+  container_image_or_digest: null
+
+# CPU efficiency =
+# (total_runtime_seconds / 3600 * physical_cores_used)
+# / (audio_duration_seconds / 3600)
+cpu:
+  processor_model: null
+  socket_count: null
+  physical_cores_available: null
+  physical_cores_used: null
+  threads_used: null
+  ram_gb: null
+  peak_memory_gb: null
+  calculated_core_hours_per_audio_hour: null
+
+# GPU efficiency =
+# sum(device runtime seconds) / audio_duration_seconds
+gpu:
+  devices:
+    - vendor: null
+      model: null
+      memory_gb: null
+      runtime_seconds: null
+  supporting_cpu_model: null
+  supporting_cpu_cores_used: null
+  system_ram_gb: null
+  peak_system_memory_gb: null
+  peak_gpu_memory_gb_per_device: null
+  calculated_gpu_hours_per_audio_hour: null
+
+# API efficiency =
+# total published-list-price cost in USD / (audio_duration_seconds / 3600)
+api:
+  provider: null
+  service_or_model: null
+  service_version: null
+  pricing_url: null
+  price_effective_date: null # YYYY-MM-DD
+  source_currency: null
+  usage:
+    - unit: null
+      quantity: null
+      published_list_price_per_unit: null
+      subtotal_usd: null
+  total_requests: null
+  retry_requests: null
+  failed_requests: null
+  total_published_list_price_usd: null
+  calculated_usd_per_audio_hour: null
+  local_formatting_and_file_handling:
+    cpu_model: null
+    physical_cores_used: null
+    runtime_seconds: null
+
+supporting_evidence:
+  runtime_logs:
+    - null
+  hardware_or_system_logs:
+    - null
+  api_usage_exports:
+    - null
+  pricing_snapshots_or_urls:
+    - null
+
+notes: null
+
+attestation:
+  reporter_name: null
+  reported_values_are_complete_and_accurate: null # true or false
+  date_utc: null # YYYY-MM-DD

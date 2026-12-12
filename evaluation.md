@@ -191,8 +191,16 @@ Systems combining local model inference with external inference APIs must disclo
 
 Training and fine-tuning costs are reported separately and do not count toward the inference-efficiency score.
 
+### Reporting template
+
+Each category entry must include one completed efficiency report. The shared template records team and submission identifiers, evaluation-audio duration, complete-pipeline runtime, batch size, hardware or API usage, peak memory, software/model versions, supporting evidence, and the final calculated efficiency value.
+
+[Download the MOSAIC efficiency-report template]({{ '/assets/templates/mosaic-efficiency-report-template.yml' | relative_url }})
+
+Complete exactly one category section (`cpu`, `gpu`, or `api`) for each report. The template is versioned and may receive field-level refinements before the evaluation platform opens; hybrid reporting will be added only after its accounting policy is decided.
+
 ## Eligibility and reproducibility
 
 Eligible submissions must provide all three task outputs for every required test utterance, disclose external resources, and submit a complete cost report. Organizers may audit finalists and randomly sampled submissions. Systems that cannot reproduce their reported results or costs within the published verification criteria may be excluded from award consideration.
 
-The final cost-report template, hybrid-system category assignment and accounting, and audit thresholds remain preliminary and will be published before the challenge opens.
+Hybrid-system category assignment and accounting, field-level refinements to the reporting template, and audit thresholds remain preliminary and will be published before the challenge opens.
