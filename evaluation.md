@@ -195,7 +195,7 @@ Training and fine-tuning costs are reported separately and do not count toward t
 
 Each category entry must include one completed efficiency report. The shared template records team and submission identifiers, evaluation-audio duration, complete-pipeline runtime, batch size, hardware or API usage, peak memory, software/model versions, supporting evidence, and the final calculated efficiency value.
 
-[Download the MOSAIC efficiency-report template]({{ '/assets/templates/mosaic-efficiency-report-template.yml' | relative_url }})
+<p><a class="button" href="{{ '/assets/templates/mosaic-efficiency-report-template.yml' | relative_url }}" download="mosaic-efficiency-report-template.yml">Download the YAML report template <span aria-hidden="true">↓</span></a></p>
 
 Complete exactly one category section (`cpu`, `gpu`, or `api`) for each report. The template is versioned and may receive field-level refinements before the evaluation platform opens; hybrid reporting will be added only after its accounting policy is decided.
 

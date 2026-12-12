@@ -1,5 +1,5 @@
 # MOSAIC efficiency report template
-# Draft version 0.1 — complete one report for each submitted system and category.
+# Draft version 0.1 -- complete one report for each submitted system and category.
 # Use null when a requested value is unavailable and explain why under notes.
 # Complete exactly one of the cpu, gpu, or api sections; leave fields in the unused sections null.
 

@@ -101,6 +101,6 @@ Systems must operate automatically. Participants will be required to disclose ex
 
 Participants seeking inclusion on a CPU, GPU, or API accuracy-efficiency leaderboard must also submit a complete self-reported inference-cost record. CPU reports support the calculation of physical core-hours per audio hour; GPU reports support GPU-hours per audio hour; API reports apply the provider's published list price to reported evaluation usage and support USD per audio hour. Hybrid systems disclose both local resource use and external API charges, but their category placement remains undecided. Training and fine-tuning costs are reported separately from evaluation-time inference costs.
 
-[Download the MOSAIC efficiency-report template]({{ '/assets/templates/mosaic-efficiency-report-template.yml' | relative_url }})
+<p><a class="button" href="{{ '/assets/templates/mosaic-efficiency-report-template.yml' | relative_url }}" download="mosaic-efficiency-report-template.yml">Download the YAML report template <span aria-hidden="true">↓</span></a></p>
 
 The platform procedure, hybrid accounting, and audit process remain in preparation. The reporting template is available as a versioned draft and may receive field-level refinements before evaluation opens.
