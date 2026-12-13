@@ -65,11 +65,57 @@ For each released package, this page will provide the official download location
 
 After downloading, participants should verify the checksum before extracting the archive and retain the release manifest with the data. Updates that change any evaluated file will receive a new version identifier and an accompanying change notice.
 
-## Data organization
+## Package format
 
-Release packages will group utterances by their declared language pair. Each training utterance will have a same-stem WAV and reference JSON file. The blind-test package will contain the WAV files and manifest but not the private references.
+Release packages will group utterances by their declared language pair. Each training utterance will have a same-stem WAV and reference JSON file. The blind-test package will contain the WAV files and release manifest, but its reference JSON files will remain private.
 
-The JSON fields, token conventions, participant output structure, and validation requirements are documented in the [Submission Guidelines]({{ '/submission/' | relative_url }}). The machine-readable [JSON Schema]({{ '/schema.json' | relative_url }}) defines the common per-utterance structure.
+An illustrative release layout is shown below. Final archive names will be published with the frozen release.
+
+```text
+mosaic-training/
+├── manifest.json
+├── eng-cmn/
+│   ├── utt_k7m4q2x5n6pv3d6f.wav
+│   └── utt_k7m4q2x5n6pv3d6f.json
+└── eng-jpn/
+    ├── utt_b6n2q5t4v7m3x5kc.wav
+    └── utt_b6n2q5t4v7m3x5kc.json
+
+mosaic-blind-test/
+├── manifest.json
+├── eng-cmn/
+│   └── utt_h3p7v2m9q4w6n8kd.wav
+└── eng-jpn/
+    └── utt_t4m7q2v6k9n3x5bc.wav
+```
+
+| File | Training package | Blind-test package |
+| --- | --- | --- |
+| WAV audio | Included | Included |
+| Reference JSON | Included | Withheld |
+| Release manifest | Included | Included |
+
+### Training reference example
+
+A training reference uses the common per-utterance structure:
+
+```json
+{
+  "utterance_id": "utt_k7m4q2x5n6pv3d6f",
+  "audio": "utt_k7m4q2x5n6pv3d6f.wav",
+  "speaker_id": "speaker_0042",
+  "language_pair": ["eng", "cmn"],
+  "text": "hello 你",
+  "tokens": [
+    {"token": "hello", "language": "eng"},
+    {"token": "你", "language": "cmn"}
+  ]
+}
+```
+
+The `tokens` array contains the ordered lexical scoring units and is authoritative for scoring. The reference `speaker_id` is reusable across recordings from the same speaker. Reference annotations may also represent a genuinely unresolved token using the schema's reference-only ambiguity fields.
+
+For the blind test, teams will create one same-stem prediction JSON for every supplied WAV and return all three required outputs: a speaker-cluster assignment, token-level language labels, and a transcript. See the [Submission Guidelines]({{ '/submission/' | relative_url }}) for the prediction fields, packaging rules, and validation requirements. The machine-readable [JSON Schema]({{ '/schema.json' | relative_url }}) defines the shared per-utterance structure.
 
 ## Licensing and responsible use
 
