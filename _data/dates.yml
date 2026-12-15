@@ -1,48 +1,40 @@
-- date: "24 November 2026"
-  iso: "2026-11-24"
-  milestone: "Interspeech challenge notification"
-  status: tentative
 - date: "1 December 2026"
   iso: "2026-12-01"
-  milestone: "Registration opens; toolkit, baselines, data instructions, and computational cost reporting materials released"
+  milestone: "Registration opens"
+  status: confirmed
+- date: "22 December 2026"
+  iso: "2026-12-22"
+  milestone: "Dataset split and release package frozen"
   status: tentative
-- date: "15 December 2026"
-  iso: "2026-12-15"
-  milestone: "Development leaderboard opens"
+- date: "4 January 2027"
+  iso: "2027-01-04"
+  milestone: "Training and development data, toolkit, baseline instructions, and development leaderboard released"
   status: tentative
 - date: "11 January 2027"
   iso: "2027-01-11"
-  milestone: "Rules published; blind set confirmed or fallback announced"
+  milestone: "Final rules, submission schema, efficiency template, and blind set confirmed"
   status: tentative
-- date: "18 January 2027"
-  iso: "2027-01-18"
-  milestone: "Evaluation audio released"
+- date: "15 January 2027"
+  iso: "2027-01-15"
+  milestone: "Blind evaluation audio and manifest released"
   status: tentative
 - date: "25 January 2027"
   iso: "2027-01-25"
-  milestone: "System outputs and computational cost reports due"
+  milestone: "System predictions and efficiency reports due"
   status: tentative
-- date: "1 February 2027"
-  iso: "2027-02-01"
+- date: "29 January 2027"
+  iso: "2027-01-29"
   milestone: "Preliminary results sent to teams"
+  status: tentative
+- date: "2 February 2027"
+  iso: "2027-02-02"
+  milestone: "Corrections and team-nominated final entries due"
+  status: tentative
+- date: "5 February 2027"
+  iso: "2027-02-05"
+  milestone: "Challenge results frozen for paper preparation"
   status: tentative
 - date: "9 February 2027"
   iso: "2027-02-09"
   milestone: "Interspeech paper submission deadline"
-  status: tentative
-- date: "16 February 2027"
-  iso: "2027-02-16"
-  milestone: "Interspeech paper update deadline"
-  status: tentative
-- date: "31 March 2027"
-  iso: "2027-03-31"
-  milestone: "Reproduction checks complete and final rankings published"
-  status: tentative
-- date: "2 June 2027"
-  iso: "2027-06-02"
-  milestone: "Interspeech paper acceptance notification"
-  status: tentative
-- date: "29 August - 2 September 2027"
-  iso: "2027-08-29"
-  milestone: "Challenge session and presentation of final results in São Paulo"
-  status: tentative
+  status: confirmed

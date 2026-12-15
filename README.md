@@ -36,7 +36,7 @@ If you only need to review content, most pages can be edited without running Jek
 | Colors and layout | `assets/css/main.css` |
 | Homepage | `index.html` |
 
-Dates currently reflect the working schedule in the challenge proposal and are labeled preliminary. Replace `status: tentative` with `status: confirmed` only after organizer approval.
+Challenge-operation dates remain labeled preliminary until organizer confirmation. Confirmed milestones use `status: confirmed` and appear without a preliminary tag.
 
 ## Content policy
 

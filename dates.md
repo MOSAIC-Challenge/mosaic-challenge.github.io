@@ -3,7 +3,7 @@ title: Important Dates
 permalink: /dates/
 ---
 
-<div class="notice"><strong>Preliminary schedule:</strong> Every date on this page is currently tentative. Please check this page before making travel, submission, or computing commitments.</div>
+<div class="notice"><strong>Schedule notice:</strong> Challenge-operation dates marked preliminary may still change. Registration opened on 1 December 2026, and the Interspeech paper submission deadline is confirmed for 9 February 2027.</div>
 
 {% include timeline.html %}
 
