@@ -5,7 +5,7 @@ lead: "MOSAIC gives every evaluated language equal weight in accuracy and ranks 
 permalink: /evaluation/
 ---
 
-{% include placeholder.html title="Accuracy and core efficiency protocol confirmed" text="The accuracy components, language weighting, task weights, participant-reported CPU/GPU/API measures, category definitions, and ranking formula below are confirmed. Hybrid-system accounting, the final reporting template, and audit thresholds remain in preparation." %}
+{% include placeholder.html title="Accuracy and core efficiency protocol confirmed" text="The accuracy components, language weighting, task weights, participant-reported CPU/GPU/API measures, hybrid-system accounting, category definitions, and ranking formula below are confirmed. The final reporting template and audit thresholds remain in preparation." %}
 
 ## Evaluation dimensions
 
@@ -20,6 +20,8 @@ All three accuracy tasks are mandatory and are evaluated together. MOSAIC does n
 ## Language-balanced accuracy
 
 Each accuracy metric is calculated separately for every evaluated language and then macro-averaged across languages. Every language therefore has one equal share of the final accuracy result, regardless of its audio duration, number of utterances, number of tokens, or frequency in the test set. In effect, each language has one equal vote in the accuracy calculation.
+
+Language-pair directories organize the submission files and define the two allowed token labels; they are not the units used for the headline average. For scoring, results are regrouped by individual language across every pair containing that language. For example, English results from both `eng-cmn` and `eng-spa` contribute to one English summary, while Mandarin and Spanish receive their own summaries. English still receives only one equal share of the final macro-average.
 
 Language-pair results and overall micro-averaged results will also be reported as diagnostics, but they do not change the equal-language weighting of the headline accuracy score. Code-switched examples contribute to the summaries for each reference language present in the recording.
 
@@ -91,13 +93,13 @@ Numbers are scored in the lexical form submitted: automatic multilingual convers
 
 ## Worked accuracy example
 
-Consider an evaluation with three languages. After language-level scoring, a system receives:
+Suppose the submission contains `eng-cmn` and `eng-spa` directories. The evaluator combines the relevant scoring units into three language summaries: `eng` across both directories, `cmn` from `eng-cmn`, and `spa` from `eng-spa`. After language-level scoring, the system receives:
 
 | Language | Speaker B-cubed F1 | Token F1 | Switch-point F1 | MER | Transcription accuracy |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| A | 0.90 | 0.90 | 0.80 | 0.10 | 0.90 |
-| B | 0.80 | 0.80 | 0.70 | 0.20 | 0.80 |
-| C | 0.70 | 0.70 | 0.60 | 0.30 | 0.70 |
+| `eng` | 0.90 | 0.90 | 0.80 | 0.10 | 0.90 |
+| `cmn` | 0.80 | 0.80 | 0.70 | 0.20 | 0.80 |
+| `spa` | 0.70 | 0.70 | 0.60 | 0.30 | 0.70 |
 
 First, each measure is macro-averaged across languages:
 
@@ -114,7 +116,7 @@ Finally, the three required task scores receive equal weight:
 
 **Overall accuracy = (0.80 + 0.75 + 0.80) / 3 = 0.7833, or 78.33%**
 
-The different numbers of recordings or tokens available for languages A, B, and C do not alter their equal weight in this calculation.
+The different numbers of recordings or tokens available for `eng`, `cmn`, and `spa` do not alter their equal weight. Although `eng` appears in two language-pair directories, it contributes one language-level score rather than receiving double weight.
 
 ## Leaderboards and ranking
 
@@ -163,7 +165,7 @@ Efficiency measurements are participant-reported and cover the complete processi
 - **GPU:** GPU inference is permitted; CPU preprocessing and postprocessing are permitted. External inference APIs are not permitted.
 - **API:** an external inference API is used; ordinary local formatting and file handling are permitted.
 
-A team may enter separate systems in multiple categories. Each category entry requires its own complete predictions and self-reported efficiency record, and only one official result per team is retained in each category. Hybrid systems that combine local model inference with external inference APIs remain subject to the unresolved hybrid policy below.
+A team may enter separate systems in multiple categories. Each category entry requires its own complete predictions and self-reported efficiency record, and only one official result per team is retained in each category. A hybrid system is assigned to the category representing its largest reported share of substantive inference workload, following the accounting rule below.
 
 ### Measurement boundary
 
@@ -187,9 +189,25 @@ The unit is GPU-hours per audio hour. If multiple GPUs operate for the full run,
 
 The unit is USD per audio hour. Cost is calculated from the provider's published list price for the reported evaluation-time usage; free credits, private discounts, and taxes do not alter the ranked cost. Teams report the provider, model or service version, pricing tier, usage units or request totals, applicable published prices, currency information, and any local formatting or file-handling resources.
 
+Every eligible system processes the same evaluation-audio duration. Dividing by that common duration therefore does not change the efficiency order within a category: ranking by adjusted total CPU core-hours, GPU-hours, or API cost gives the same order as ranking by the corresponding per-audio-hour value. The organizers retain the normalized values because they are easier to interpret and compare across evaluation releases.
+
 ### Hybrid systems
 
-Systems combining local model inference with external inference APIs must disclose both forms of resource use. Their category placement and combined efficiency accounting remain undecided; hybrid systems are not yet guaranteed eligibility for a CPU, GPU, or API category ranking.
+Systems using more than one of CPU, GPU, and external API for substantive model inference must report workload shares for all three categories; the shares must sum to 100%. Ordinary supporting CPU preprocessing, postprocessing, formatting, and file handling permitted under the GPU and API definitions do not by themselves make a system hybrid.
+
+The system is placed on the leaderboard corresponding to its largest reported workload share, even when that share is not greater than 50%. For example, shares of 40% GPU, 35% API, and 25% CPU place the system on the GPU board. A hybrid system appears on only that category's accuracy-efficiency leaderboard.
+
+Its adjusted dominant-category resource use is:
+
+**Adjusted resource use = measured dominant-category resource use / dominant workload share**
+
+The workload share is expressed as a decimal. For example, if GPU inference represents 70% of the reported workload and the system uses 2.1 GPU-hours, its adjusted resource use is:
+
+**2.1 GPU-hours / 0.70 = 3.0 adjusted GPU-hours**
+
+The GPU efficiency value is then 3.0 divided by the common evaluation-audio hours. The same adjustment applies to CPU core-hours or published-list-price API cost when CPU or API is the largest category. This adjusted value is a ranking proxy under the assumption that the dominant resource performed the entire workload; it is not a physical conversion between unlike resource types.
+
+Teams must disclose all actual CPU, GPU, and API use, explain how they estimated each workload share, and retain supporting logs. The organizers may audit the reported shares and resource totals.
 
 Training and fine-tuning costs are reported separately and do not count toward the inference-efficiency score.
 
@@ -199,10 +217,10 @@ Each category entry must include one completed efficiency report. The shared tem
 
 <p><a class="button" href="{{ '/assets/templates/mosaic-efficiency-report-template.yml' | relative_url }}" download="mosaic-efficiency-report-template.yml">Download the YAML report template <span aria-hidden="true">↓</span></a></p>
 
-Complete exactly one category section (`cpu`, `gpu`, or `api`) for each report. The template is versioned and may receive field-level refinements before the evaluation platform opens; hybrid reporting will be added only after its accounting policy is decided.
+Complete every category section used by the system. Pure systems report a 100% share for one category; hybrid systems complete all applicable sections and the dominant-category adjustment fields. The template is versioned and may receive field-level refinements before the evaluation platform opens.
 
 ## Eligibility and reproducibility
 
 Eligible submissions must provide all three task outputs for every required test utterance, disclose external resources, and submit a complete cost report. Organizers may audit top-ranked and randomly sampled submissions. Systems that cannot substantiate their reported results or costs within the published verification criteria may be excluded from the official rankings and published challenge results.
 
-Hybrid-system category assignment and accounting, field-level refinements to the reporting template, and audit thresholds remain preliminary and will be published before the challenge opens.
+Field-level refinements to the reporting template and audit thresholds remain preliminary and will be published before the challenge opens.

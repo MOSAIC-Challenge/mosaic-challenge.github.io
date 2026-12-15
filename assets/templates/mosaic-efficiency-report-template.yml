@@ -1,9 +1,10 @@
 # MOSAIC efficiency report template
-# Draft version 0.1 -- complete one report for each submitted system and category.
+# Draft version 0.2 -- complete one report for each submitted system.
 # Use null when a requested value is unavailable and explain why under notes.
-# Complete exactly one of the cpu, gpu, or api sections; leave fields in the unused sections null.
+# Complete every cpu, gpu, or api section used by the system; leave unused sections null.
+# Workload shares must sum to 100. Pure systems assign 100 to one category.
 
-report_version: "0.1"
+report_version: "0.2"
 team:
   team_id: null
   team_name: null
@@ -12,7 +13,7 @@ team:
 submission:
   submission_id: null
   system_name: null
-  category: null # cpu, gpu, or api
+  category: null # cpu, gpu, or api; hybrids use the category with the largest workload share
   evaluation_release: null
   run_date_utc: null # YYYY-MM-DD
 
@@ -61,6 +62,7 @@ cpu:
   threads_used: null
   ram_gb: null
   peak_memory_gb: null
+  calculated_core_hours: null
   calculated_core_hours_per_audio_hour: null
 
 # GPU efficiency =
@@ -76,6 +78,7 @@ gpu:
   system_ram_gb: null
   peak_system_memory_gb: null
   peak_gpu_memory_gb_per_device: null
+  calculated_gpu_hours: null
   calculated_gpu_hours_per_audio_hour: null
 
 # API efficiency =
@@ -101,6 +104,24 @@ api:
     cpu_model: null
     physical_cores_used: null
     runtime_seconds: null
+
+# Hybrid accounting:
+# - shares must sum to 100;
+# - dominant_category is the category with the largest share;
+# - adjusted dominant resource = measured dominant resource / (dominant share / 100).
+# If the evaluation audio duration is common to all teams, ranking by this adjusted
+# total is identical to ranking by adjusted resource use per audio hour.
+workload_accounting:
+  cpu_percent: null
+  gpu_percent: null
+  api_percent: null
+  share_estimation_method: null
+  dominant_category: null # cpu, gpu, or api
+  dominant_share_percent: null
+  measured_dominant_resource_total: null
+  measured_dominant_resource_unit: null # core-hours, GPU-hours, or USD
+  adjusted_dominant_resource_total: null
+  adjusted_resource_per_audio_hour: null
 
 supporting_evidence:
   runtime_logs:

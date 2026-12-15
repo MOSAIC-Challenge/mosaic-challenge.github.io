@@ -38,6 +38,6 @@ See the [Submission Guidelines]({{ '/submission/' | relative_url }}) for the sha
 
 ## Computational efficiency
 
-Computational cost is an additional evaluation dimension for the complete processing pipeline. CPU, GPU, and API systems use separate participant-reported efficiency measures and separate category rankings; they are not compared directly for efficiency. Hybrid-system accounting remains in preparation.
+Computational cost is an additional evaluation dimension for the complete processing pipeline. CPU, GPU, and API systems use separate participant-reported efficiency measures and separate category rankings; they are not compared directly for efficiency. Hybrid systems enter the category representing their largest reported workload share and use the adjusted dominant-resource measure defined in the Evaluation Plan.
 
 {% include placeholder.html title="Remaining technical details in preparation" text="The shared output schema and accuracy-component weights are now available. The efficiency protocol, platform instructions, and validation tools will be published after organizer review." link="/evaluation/" link_label="View evaluation details" %}
