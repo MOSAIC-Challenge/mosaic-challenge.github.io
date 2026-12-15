@@ -1,6 +1,5 @@
 ---
 title: Evaluation Plan
-kicker: Resources
 lead: "MOSAIC gives every evaluated language equal weight in accuracy and ranks computational efficiency separately for CPU, GPU, and API systems."
 permalink: /evaluation/
 ---

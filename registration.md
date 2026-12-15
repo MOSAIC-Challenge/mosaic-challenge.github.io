@@ -1,6 +1,5 @@
 ---
 title: Registration
-kicker: Participate
 lead: "Registration is open for teams planning to participate in the MOSAIC Challenge."
 permalink: /registration/
 ---

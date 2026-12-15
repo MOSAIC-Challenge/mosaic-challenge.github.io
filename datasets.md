@@ -1,6 +1,5 @@
 ---
 title: Dataset Download
-kicker: Resources
 lead: "A multilingual and code-switched speech collection with aligned speaker, token-language, and transcription annotations."
 permalink: /datasets/
 ---

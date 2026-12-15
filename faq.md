@@ -1,7 +1,5 @@
 ---
 title: Frequently Asked Questions
-kicker: Participant help
-lead: "An initial guide to the challenge. This page will expand as technical materials are confirmed."
 permalink: /faq/
 ---
 

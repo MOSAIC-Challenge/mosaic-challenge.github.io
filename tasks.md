@@ -1,7 +1,5 @@
 ---
 title: Challenge Tasks
-kicker: Scientific scope
-lead: "Every MOSAIC system must complete three connected tasks together for sentence-level multilingual and code-switched speech."
 permalink: /tasks/
 ---
 

@@ -1,7 +1,5 @@
 ---
 title: Leaderboard
-kicker: Results
-lead: "Development and final challenge results will be published after the submission platform opens."
 permalink: /leaderboard/
 ---
 

@@ -1,6 +1,5 @@
 ---
 title: Submission Guidelines
-kicker: Participate
 lead: "Prepare one schema-compatible JSON prediction for every blind-test WAV and package the complete set for validation and private scoring."
 permalink: /submission/
 ---

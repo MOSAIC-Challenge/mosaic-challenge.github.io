@@ -1,7 +1,5 @@
 ---
 title: Baseline Systems
-kicker: Resources
-lead: "Reproducible reference systems and supporting tools are under development."
 permalink: /baselines/
 ---
 
