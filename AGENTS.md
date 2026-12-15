@@ -12,8 +12,8 @@ This repository contains the public-facing website for the MOSAIC 2027 challenge
 
 ## Required wording
 
-- Say that MOSAIC has been **pre-selected as an Interspeech 2027 challenge**.
-- Do not imply final acceptance into the conference programme.
+- Say that MOSAIC is an **Interspeech 2027 Challenge**.
+- Do not imply that challenge-paper submissions bypass the conference's regular independent review process.
 - Keep the preliminary-schedule notice visible anywhere working dates are presented.
 
 ## Implementation conventions

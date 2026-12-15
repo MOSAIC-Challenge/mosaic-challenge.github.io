@@ -1,8 +1,8 @@
 name: "MOSAIC Challenge — Interspeech 2027"
 full_name: "Mixed-language Open Speech - Accuracy, Inclusion and Cost"
-conference_label: "Pre-selected for Interspeech 2027"
-status_short: "Pre-selected challenge"
-status_message: "MOSAIC has been pre-selected as an Interspeech 2027 challenge. Final inclusion remains subject to the conference review process."
+conference_label: "Interspeech 2027 Challenge"
+status_short: "Interspeech 2027 Challenge"
+status_message: "The organizing team is preparing the challenge resources and participant documentation."
 contact:
   label: "Challenge contacts"
   people:

@@ -1,6 +1,6 @@
 # MOSAIC Challenge — Interspeech 2027 website
 
-Official website source for **MOSAIC Challenge: Mixed-language Open Speech - Accuracy, Inclusion and Cost**, pre-selected as an Interspeech 2027 challenge.
+Official website source for **MOSAIC Challenge: Mixed-language Open Speech - Accuracy, Inclusion and Cost**, an Interspeech 2027 Challenge.
 
 The site is built with Jekyll for GitHub Pages. Scientific content is written in Markdown, while frequently updated information is stored in YAML under `_data/`.
 
@@ -40,7 +40,8 @@ Dates currently reflect the working schedule in the challenge proposal and are l
 
 ## Content policy
 
-- Describe MOSAIC as **pre-selected** for Interspeech 2027 until final programme inclusion is confirmed.
+- Describe MOSAIC as an **Interspeech 2027 Challenge**.
+- Do not imply that challenge-paper submissions bypass the conference's regular independent review process.
 - Do not publish unconfirmed dataset totals, scoring formulas, evaluation rules, or baseline results.
 - Do not add confidential correspondence, prospective participant lists, reviewer lists, or private evaluation materials.
 - Keep participant-facing content concise and link to a dedicated page for technical detail.
