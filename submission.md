@@ -64,7 +64,7 @@ The participant JSON uses the same minimal structure as the reference:
 - Split clearly mixed-script forms into language-bearing scoring units. For example, `准备ing` becomes `准/cmn`, `备/cmn`, and `ing/eng`.
 - Do not include recording-level or token-level timestamps.
 
-Private references may use `amb` when a spoken token's language identity cannot be resolved reliably between the two declared languages. For such an aligned reference token, either language listed in its `accepted_languages` field is correct. `amb` is reference-only and is never a valid participant output.
+{% include amb-scoring-note.html %}
 
 ## Package validation
 

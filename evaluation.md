@@ -33,7 +33,9 @@ Speaker clustering, language identification, and transcription therefore each co
 
 Participants receive the test WAV files and the release manifest, but not the reference JSON files. A valid submission contains exactly one same-stem JSON prediction for every test WAV. Predictions are matched to the private references by `utterance_id` after schema and package-level validation.
 
-Participant language labels must always be a concrete best guess from the file's declared language pair. Participant submissions may not use `amb`. A private reference may label a token `amb` when its language identity cannot be resolved reliably between the declared languages. For that aligned token, any submitted language belonging to the file's declared language pair receives full token credit. Its scoring weight is divided equally among the declared languages, so the participant's choice cannot shift language weights. An `amb` reference does not create or bridge a switch point, and boundaries adjacent to it are excluded from switch-point scoring.
+{% include amb-scoring-note.html %}
+
+The scoring weight of an `amb` reference token is divided equally among the declared languages, so the participant's choice cannot shift language weights. An `amb` reference does not create or bridge a switch point, and boundaries adjacent to it are excluded from switch-point scoring.
 
 ## Accuracy components
 
