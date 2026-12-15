@@ -14,7 +14,7 @@ This repository contains the public-facing website for the MOSAIC 2027 challenge
 
 - Say that MOSAIC is an **Interspeech 2027 Challenge**.
 - Do not imply that challenge-paper submissions bypass the conference's regular independent review process.
-- Keep the preliminary-schedule notice visible anywhere working dates are presented.
+- Treat dates in `_data/dates.yml` as confirmed unless the organizers explicitly mark a future revision as tentative.
 
 ## Implementation conventions
 

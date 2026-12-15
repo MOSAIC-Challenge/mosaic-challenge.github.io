@@ -5,35 +5,35 @@
 - date: "22 December 2026"
   iso: "2026-12-22"
   milestone: "Dataset split and release package frozen"
-  status: tentative
+  status: confirmed
 - date: "4 January 2027"
   iso: "2027-01-04"
   milestone: "Training and development data, toolkit, baseline instructions, and development leaderboard released"
-  status: tentative
+  status: confirmed
 - date: "11 January 2027"
   iso: "2027-01-11"
   milestone: "Final rules, submission schema, efficiency template, and blind set confirmed"
-  status: tentative
+  status: confirmed
 - date: "15 January 2027"
   iso: "2027-01-15"
   milestone: "Blind evaluation audio and manifest released"
-  status: tentative
+  status: confirmed
 - date: "25 January 2027"
   iso: "2027-01-25"
   milestone: "System predictions and efficiency reports due"
-  status: tentative
+  status: confirmed
 - date: "29 January 2027"
   iso: "2027-01-29"
   milestone: "Preliminary results sent to teams"
-  status: tentative
+  status: confirmed
 - date: "2 February 2027"
   iso: "2027-02-02"
   milestone: "Corrections and team-nominated final entries due"
-  status: tentative
+  status: confirmed
 - date: "5 February 2027"
   iso: "2027-02-05"
   milestone: "Challenge results frozen for paper preparation"
-  status: tentative
+  status: confirmed
 - date: "9 February 2027"
   iso: "2027-02-09"
   milestone: "Interspeech paper submission deadline"

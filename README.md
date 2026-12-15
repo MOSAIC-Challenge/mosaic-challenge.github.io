@@ -36,7 +36,7 @@ If you only need to review content, most pages can be edited without running Jek
 | Colors and layout | `assets/css/main.css` |
 | Homepage | `index.html` |
 
-Challenge-operation dates remain labeled preliminary until organizer confirmation. Confirmed milestones use `status: confirmed` and appear without a preliminary tag.
+The published challenge timeline is confirmed through the Interspeech paper submission deadline. Confirmed milestones use `status: confirmed` and appear without a preliminary tag.
 
 ## Content policy
 
