@@ -6,25 +6,6 @@ permalink: /datasets/
 
 **Release status:** {{ site.data.dataset.status }}. {{ site.data.dataset.status_note }} See [Important Dates]({{ '/dates/' | relative_url }}) for the release schedule.
 
-## Dataset overview
-
-The prepared collection brings together sentence-level multilingual and code-switched speech in the common MOSAIC WAV/JSON format. Each WAV contains one sentence-level, single-speaker recording. Constituent source-level composition is intentionally not published on the challenge website. The aggregate statistics below describe the collection before release packaging.
-
-<div class="table-wrap">
-  <table>
-    <thead>
-      <tr><th scope="col">Metric</th><th scope="col">Prepared collection</th></tr>
-    </thead>
-    <tbody>
-      {% for metric in site.data.dataset.metrics %}
-      <tr><td>{{ metric.label }}</td><td>{{ metric.value }}</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-
-Detected code-switching reflects the current token-language annotations: an utterance is counted when both languages declared for the recording occur among its concrete token labels. Under this definition, 76,310 utterances (13.40%) contain detected within-utterance code-switching. Of these, 70,345 utterances (12.35% of the full collection) contain at least one adjacent, directly scoreable switch point. These aggregate figures will be superseded by frozen, release-specific statistics when the packages are published.
-
 ## Release components
 
 MOSAIC will provide two public components: **training data** and **evaluation audio**. There is no separate development-data release.
