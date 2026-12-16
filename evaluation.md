@@ -4,95 +4,138 @@ lead: "MOSAIC gives every evaluated language equal weight in accuracy and ranks 
 permalink: /evaluation/
 ---
 
-{% include placeholder.html title="Accuracy and core efficiency protocol confirmed" text="The accuracy components, language weighting, task weights, participant-reported CPU/GPU/API measures, hybrid-system accounting, category definitions, and ranking formula below are confirmed. The final reporting template and audit thresholds remain in preparation." %}
+<div class="notice"><strong>Protocol status:</strong> The accuracy metrics, language weighting, task weights, computational categories, hybrid-system accounting, and ranking formula are confirmed. Platform procedures and audit thresholds will be published before evaluation opens.</div>
 
-## Evaluation dimensions
+## Leaderboards and final ranking
 
-The evaluation has three broad dimensions:
+MOSAIC publishes one accuracy leaderboard across all eligible systems and three category-specific accuracy–efficiency leaderboards. CPU, GPU, and API systems are not compared directly for efficiency.
 
-1. Performance on speaker clustering, language identification, and speech recognition.
-2. Balanced performance across languages, with every evaluated language contributing equally to final accuracy.
-3. Computational resources used by the complete inference pipeline.
+| Leaderboard | Placement rule | Efficiency measure |
+| --- | --- | --- |
+| Main accuracy | Overall language-balanced accuracy | Reported, but does not affect placement |
+| CPU | 75% category accuracy rank + 25% category efficiency rank | CPU core-hours per audio hour |
+| GPU | 75% category accuracy rank + 25% category efficiency rank | GPU-hours per audio hour |
+| API | 75% category accuracy rank + 25% category efficiency rank | Published-list-price USD per audio hour |
 
-All three accuracy tasks are mandatory and are evaluated together. MOSAIC does not have separate task-entry tracks: a system must provide speaker-clustering, token-level language-identification, and speech-recognition outputs for the complete test set to receive an official ranking.
+Within each computational category, every eligible system receives an **accuracy rank** and an **efficiency rank**. Rank 1 is best. The category ranking score is:
+
+> **Final rank score = 0.75 × accuracy rank + 0.25 × efficiency rank**
+
+Systems are ordered from the lowest final rank score to the highest. Published tables will show raw accuracy, raw resource use, both component ranks, the weighted rank score, and the final category rank.
+
+### Tie handling
+
+Accuracy takes priority in every tie, and calculations use full unrounded values.
+
+- On the main accuracy leaderboard, systems are ordered by unrounded overall accuracy. An exact tie is resolved by computational category in the order **CPU, API, GPU**. Systems still identical share the rank.
+- On a category leaderboard, a tied final rank score is resolved by accuracy rank, unrounded overall accuracy, efficiency rank, and then unrounded resource use—in that order. Systems still identical share the rank.
+- Submission time is not a tie-breaker.
+
+<nav class="page-jump-links" aria-label="Evaluation page sections">
+  <strong>On this page</strong>
+  <a href="#language-balanced-accuracy">Language-balanced accuracy</a>
+  <a href="#accuracy-components">Accuracy components</a>
+  <a href="#worked-accuracy-example">Worked example</a>
+  <a href="#efficiency-measurement">Efficiency measurement</a>
+  <a href="#eligibility-and-reproducibility">Eligibility</a>
+</nav>
 
 ## Language-balanced accuracy
 
-Each accuracy metric is calculated separately for every evaluated language and then macro-averaged across languages. Every language therefore has one equal share of the final accuracy result, regardless of its audio duration, number of utterances, number of tokens, or frequency in the test set. In effect, each language has one equal vote in the accuracy calculation.
+The submission is organized by language pair, but the headline accuracy score is calculated by **individual language**. Every evaluated language receives equal weight regardless of its number of recordings, tokens, or hours.
 
-Language-pair directories organize the submission files and define the two allowed token labels; they are not the units used for the headline average. For scoring, results are regrouped by individual language across every pair containing that language. For example, English results from both `eng-cmn` and `eng-spa` contribute to one English summary, while Mandarin and Spanish receive their own summaries. English still receives only one equal share of the final macro-average.
+<ol class="evaluation-steps">
+  <li><strong>Regroup by language.</strong> The scorer gathers the relevant contributions for each individual language across every pair containing that language.</li>
+  <li><strong>Score each language.</strong> Speaker clustering, token language identification, switch points, and transcription are calculated separately for every evaluated language.</li>
+  <li><strong>Macro-average languages.</strong> Each metric is averaged across the evaluated languages, giving every language one equal vote.</li>
+  <li><strong>Combine the tasks.</strong> The three mandatory task scores receive equal one-third weights.</li>
+</ol>
 
-Language-pair results and overall micro-averaged results will also be reported as diagnostics, but they do not change the equal-language weighting of the headline accuracy score. Code-switched examples contribute to the summaries for each reference language present in the recording.
+For a metric `m` and `L` evaluated languages:
 
-The three required task scores receive equal weight:
+> **Language-balanced metric = (m(1) + m(2) + … + m(L)) / L**
 
-**Overall accuracy = (speaker-clustering score + language-identification score + transcription score) / 3**
+For example, if the test set contains `eng-cmn` and `eng-spa`, English contributions from both directories are combined into one `eng` result. Mandarin and Spanish receive their own results. English appears in two pairs but still receives only one share of the macro-average.
 
-Speaker clustering, language identification, and transcription therefore each contribute one third of overall accuracy.
+Language-pair and overall micro-averaged results may be published as diagnostics. They do not affect the headline accuracy score.
 
-## Blind-test scoring
+### How contributions are assigned to languages
 
-Participants receive the test WAV files and the release manifest, but not the reference JSON files. A valid submission contains exactly one same-stem JSON prediction for every test WAV. Predictions are matched to the private references by `utterance_id` after schema and package-level validation.
+| Measure | Language-level calculation |
+| --- | --- |
+| Speaker clustering | Recording-level B-cubed precision and recall are calculated from the global clustering, summarized for each reference language represented in a recording, and converted to one F1 score per language. A code-switched recording contributes to both represented languages. |
+| Token language identification | Aligned lexical units are scored for their reference language. Precision, recall, and F1 are calculated per language and then macro-averaged. |
+| Switch-point identification | Exact aligned token boundaries are scored per language. Boundaries adjacent to `amb` are excluded because `amb` neither creates nor bridges a switch point. |
+| Transcription | Substitutions and deletions follow the reference unit's language. An insertion beside one language is assigned to it; an insertion exactly at a switch boundary is divided equally between the adjacent languages. |
 
-{% include amb-scoring-note.html %}
+Some private reference tokens may be labeled `amb` when their language cannot be reliably distinguished. Participants must submit a concrete language from the recording's declared pair. Either declared language is correct for an `amb` reference token, and its scoring weight is divided equally between the two languages so the participant's choice cannot change the language balance.
 
-The scoring weight of an `amb` reference token is divided equally among the declared languages, so the participant's choice cannot shift language weights. An `amb` reference does not create or bridge a switch point, and boundaries adjacent to it are excluded from switch-point scoring.
+The three task scores are then combined as:
+
+> **Overall accuracy = (speaker-clustering score + language-identification score + transcription score) / 3**
 
 ## Accuracy components
 
-| Task | Confirmed score | Share of overall accuracy |
-| --- | --- | --- |
-| Speaker clustering | Language-balanced B-cubed F1 | 1/3 |
-| Language identification | 50% language-balanced token F1 + 50% language-balanced switch-point F1 | 1/3 |
-| Speech recognition | Language-balanced transcription accuracy derived from Mixed Error Rate (MER) | 1/3 |
+All three tasks are mandatory. A system must provide complete speaker-clustering, token-level language-identification, and speech-recognition outputs for every required test recording.
+
+| Task | Language-balanced score | Share of overall accuracy |
+| --- | --- | ---: |
+| Speaker clustering | B-cubed F1 | 1/3 |
+| Language identification | 50% token F1 + 50% switch-point F1 | 1/3 |
+| Speech recognition | Transcription accuracy derived from Mixed Error Rate | 1/3 |
 
 ### Speaker clustering
 
-Speaker-cluster labels are arbitrary: participants may use any identifiers as long as they are reused consistently. For each recording, B-cubed precision measures how much of its predicted cluster belongs to its reference speaker, while B-cubed recall measures how much of the reference speaker's complete cluster was recovered.
+Participant cluster identifiers are arbitrary but must be reused consistently across recordings. For each recording:
 
-The recording-level values are calculated against the global predicted and reference clusterings. They are then averaged within each reference language present in the recording, converted to one B-cubed F1 per language, and macro-averaged across languages. A code-switched recording contributes to each reference-language summary in which it appears.
+- B-cubed precision measures how much of its predicted cluster belongs to its reference speaker.
+- B-cubed recall measures how much of that reference speaker's cluster was recovered.
+
+The recording-level precision and recall values are summarized by language, converted to one B-cubed F1 per language, and macro-averaged.
 
 ### Language identification
 
-Token-level F1 is calculated from aligned lexical units separately for every language and macro-averaged across languages. Switch-point precision, recall, and F1 use exact aligned token boundaries: a predicted switch is correct only when it occurs at the same boundary as the reference switch. There is no plus-or-minus-one-token tolerance.
+Token F1 is calculated from aligned lexical units. Switch-point F1 uses exact aligned token boundaries; a predicted switch is correct only when it matches the reference boundary. There is no ±1-token tolerance.
 
-Both results contribute equally:
+> **Language-identification score = 0.50 × token F1 + 0.50 × switch-point F1**
 
-**Language-identification score = 0.50 × token F1 + 0.50 × switch-point F1**
+Both component scores are language-balanced before they are combined. Token F1 and switch-point F1 therefore each contribute one sixth of overall accuracy.
 
-Each result is language-balanced before the two are combined. Because language identification contributes one third of overall accuracy, token F1 and switch-point F1 each contribute one sixth of overall accuracy.
+### Speech recognition
 
-### Speech transcription
+For each language:
 
-For each language, Mixed Error Rate is calculated as:
+> **MER = (substitutions + deletions + insertions) / reference scoring units**
 
-**MER = (substitutions + deletions + insertions) / reference scoring units**
+> **Transcription accuracy = max(0, 1 − MER)**
 
-The higher-is-better language score is:
+The final transcription score is the unweighted mean of the language-level transcription accuracies.
 
-**Transcription accuracy = max(0, 1 − MER)**
+### Blind-test validation
 
-Substitutions and deletions are assigned to the reference unit's language. An insertion beside one language is assigned to that language; an insertion exactly at a switch boundary is divided equally between the adjacent languages. A reference `amb` unit is divided equally among the file's declared languages. The final transcription score is the unweighted mean of the resulting language-level transcription accuracies.
+Participants receive the blind-test WAV files and release manifest, but not the reference JSON files. A valid submission contains exactly one same-stem JSON prediction for every test WAV. Predictions are matched to private references by `utterance_id` after schema and package validation.
 
-### Text normalization
-
-The scorer applies the same deterministic normalization to references and predictions:
-
-- Unicode NFKC normalization and Unicode casefolding;
-- whitespace normalization;
-- sentence-punctuation removal;
-- removal of internal apostrophes without splitting the word;
-- conversion of hyphens and dashes to spaces;
-- preservation of diacritics;
-- exclusion of laughter, noise, silence, fillers, partial-word markers, timestamps, and annotation tags;
-- character-level units for Han characters and Japanese kana/kanji; and
-- word-level units for space-delimited writing systems, including Latin text embedded in CJK speech.
-
-Numbers are scored in the lexical form submitted: automatic multilingual conversion between digits and spoken number words is not applied. The JSON `tokens` array is authoritative for scoring; the `text` field remains the human-readable transcript.
+<details class="evaluation-details">
+  <summary>Text normalization and scoring units</summary>
+  <div>
+    <p>The scorer applies the same deterministic normalization to references and predictions:</p>
+    <ul>
+      <li>Unicode NFKC normalization, Unicode casefolding, and whitespace normalization;</li>
+      <li>sentence-punctuation removal;</li>
+      <li>removal of internal apostrophes without splitting the word;</li>
+      <li>conversion of hyphens and dashes to spaces;</li>
+      <li>preservation of diacritics;</li>
+      <li>exclusion of laughter, noise, silence, fillers, partial-word markers, timestamps, and annotation tags;</li>
+      <li>character-level units for Han characters and Japanese kana/kanji; and</li>
+      <li>word-level units for space-delimited writing systems, including Latin text embedded in CJK speech.</li>
+    </ul>
+    <p>Numbers are scored in the lexical form submitted; automatic multilingual conversion between digits and spoken number words is not applied. The JSON <code>tokens</code> array is authoritative for scoring, while <code>text</code> is the human-readable transcript.</p>
+  </div>
+</details>
 
 ## Worked accuracy example
 
-Suppose the submission contains `eng-cmn` and `eng-spa` directories. The evaluator combines the relevant scoring units into three language summaries: `eng` across both directories, `cmn` from `eng-cmn`, and `spa` from `eng-spa`. After language-level scoring, the system receives:
+Suppose the submission contains `eng-cmn` and `eng-spa`. The evaluator creates three language summaries: `eng` across both directories, `cmn` from `eng-cmn`, and `spa` from `eng-spa`.
 
 | Language | Speaker B-cubed F1 | Token F1 | Switch-point F1 | MER | Transcription accuracy |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -100,126 +143,78 @@ Suppose the submission contains `eng-cmn` and `eng-spa` directories. The evaluat
 | `cmn` | 0.80 | 0.80 | 0.70 | 0.20 | 0.80 |
 | `spa` | 0.70 | 0.70 | 0.60 | 0.30 | 0.70 |
 
-First, each measure is macro-averaged across languages:
+First macro-average each measure across the three languages:
 
-- **Speaker-clustering score:** `(0.90 + 0.80 + 0.70) / 3 = 0.80`
-- **Token F1:** `(0.90 + 0.80 + 0.70) / 3 = 0.80`
-- **Switch-point F1:** `(0.80 + 0.70 + 0.60) / 3 = 0.70`
-- **Transcription score:** `(0.90 + 0.80 + 0.70) / 3 = 0.80`
+| Measure | Calculation | Result |
+| --- | --- | ---: |
+| Speaker clustering | `(0.90 + 0.80 + 0.70) / 3` | 0.80 |
+| Token F1 | `(0.90 + 0.80 + 0.70) / 3` | 0.80 |
+| Switch-point F1 | `(0.80 + 0.70 + 0.60) / 3` | 0.70 |
+| Transcription | `(0.90 + 0.80 + 0.70) / 3` | 0.80 |
 
-The language-identification score combines its two measures equally:
+Then combine the language-identification components:
 
-**Language-identification score = 0.50 × 0.80 + 0.50 × 0.70 = 0.75**
+> **Language-identification score = 0.50 × 0.80 + 0.50 × 0.70 = 0.75**
 
-Finally, the three required task scores receive equal weight:
+Finally combine the three task scores:
 
-**Overall accuracy = (0.80 + 0.75 + 0.80) / 3 = 0.7833, or 78.33%**
+> **Overall accuracy = (0.80 + 0.75 + 0.80) / 3 = 0.7833, or 78.33%**
 
-The different numbers of recordings or tokens available for `eng`, `cmn`, and `spa` do not alter their equal weight. Although `eng` appears in two language-pair directories, it contributes one language-level score rather than receiving double weight.
+The number of recordings or tokens for `eng`, `cmn`, and `spa` does not alter their equal weight.
 
-## Leaderboards and ranking
+## Efficiency measurement
 
-MOSAIC has one main accuracy leaderboard and three category-specific accuracy-efficiency leaderboards. The main leaderboard ranks all eligible systems solely by their overall language-balanced accuracy. CPU, GPU, and API systems receive separate category rankings and are not compared directly for efficiency.
+Efficiency is self-reported for the complete evaluation-time inference pipeline. Teams must retain hardware, runtime, usage, pricing, and billing evidence supporting their report.
 
-| Leaderboard | Component ranks | Efficiency measurement |
+| Category | Definition | Ranked measure |
 | --- | --- | --- |
-| Main accuracy | Overall accuracy rank only | Cost is reported but does not affect placement. |
-| CPU | 75% category accuracy rank + 25% category efficiency rank | CPU core-hours per audio hour. |
-| GPU | 75% category accuracy rank + 25% category efficiency rank | GPU-hours per audio hour. |
-| API | 75% category accuracy rank + 25% category efficiency rank | USD per audio hour. |
+| CPU | No GPU and no external inference API | `(runtime hours × physical cores used) / evaluation-audio hours` |
+| GPU | GPU inference is permitted; supporting CPU preprocessing and postprocessing are permitted; no external inference API | Total runtime hours across all GPUs / evaluation-audio hours |
+| API | External inference API; ordinary local formatting and file handling are permitted | Published-list-price evaluation cost / evaluation-audio hours |
 
-Within each computational category, systems first receive two rank numbers:
-
-1. **Accuracy rank:** systems are ordered by overall language-balanced accuracy, with rank 1 assigned to the highest accuracy.
-2. **Efficiency rank:** systems are ordered by the applicable inference-cost measure, with rank 1 assigned to the most efficient eligible system.
-
-The final rank score is:
-
-**R = 0.75 × accuracy rank + 0.25 × efficiency rank**
-
-Systems are ordered by this value from lowest to highest; the lowest value receives final rank 1 in its category. The published tables will show raw accuracy, raw inference cost, both component ranks, the weighted rank score, and the final category rank. Ties follow the accuracy-first rules below.
-
-## Tie handling
-
-Accuracy takes priority when ranking values tie. Calculations use full unrounded values even when the public table displays rounded percentages or costs.
-
-On the main accuracy leaderboard, systems are ordered first by unrounded overall accuracy. If overall accuracy is exactly equal, the computational-category preference is **CPU, then API, then GPU**. If all applicable accuracy and resource measures remain identical, systems share the rank.
-
-Within a CPU, GPU, or API category board, a tie in the weighted final rank score is resolved by:
-
-1. better accuracy rank;
-2. higher unrounded overall accuracy;
-3. better efficiency rank; and
-4. lower unrounded resource use or API cost.
-
-If the systems remain identical after these comparisons, they receive a shared final rank. Submission time is not an official tie-breaker.
-
-## Cost-measurement protocol
-
-Efficiency measurements are participant-reported and cover the complete processing of the evaluation audio, including preprocessing, inference, and postprocessing. Teams must retain enough hardware, runtime, usage, and billing information to support their reports.
-
-### Category definitions
-
-- **CPU:** the inference pipeline uses no GPU and no external inference API.
-- **GPU:** GPU inference is permitted; CPU preprocessing and postprocessing are permitted. External inference APIs are not permitted.
-- **API:** an external inference API is used; ordinary local formatting and file handling are permitted.
-
-A team may enter separate systems in multiple categories. Each category entry requires its own complete predictions and self-reported efficiency record, and only one official result per team is retained in each category. A hybrid system is assigned to the category representing its largest reported share of substantive inference workload, following the accounting rule below.
+Every eligible system processes the same evaluation-audio duration. Normalizing by audio hours therefore does not change the order within a category, but the normalized values make results easier to interpret and compare across releases.
 
 ### Measurement boundary
 
-Measured evaluation-time work includes model loading, preprocessing, inference, postprocessing, writing the final prediction JSON files, and any API retries or failed requests. Installation, model downloading, training, fine-tuning, and manual development time are excluded.
+| Included | Excluded |
+| --- | --- |
+| Model loading | Installation |
+| Preprocessing | Model downloading |
+| Inference | Training and fine-tuning |
+| Postprocessing | Manual development time |
+| Writing final JSON files | — |
+| API retries and failed requests | — |
 
-### CPU
-
-**CPU efficiency = (runtime hours × physical CPU cores used) / evaluation-audio hours**
-
-The unit is CPU core-hours per audio hour. Teams report the CPU model, physical cores and threads used, RAM, operating system, runtime, batch size, peak memory, and software/model versions.
-
-### GPU
-
-**GPU efficiency = total runtime hours across all GPUs used / evaluation-audio hours**
-
-The unit is GPU-hours per audio hour. If multiple GPUs operate for the full run, each device's runtime is included. Teams report each GPU model, device count, memory, runtime, batch size, peak GPU memory, supporting CPU/RAM, and software/model versions. GPU models are disclosed alongside the self-reported measurement.
-
-### API
-
-**API efficiency = total evaluation-time API cost / evaluation-audio hours**
-
-The unit is USD per audio hour. Cost is calculated from the provider's published list price for the reported evaluation-time usage; free credits, private discounts, and taxes do not alter the ranked cost. Teams report the provider, model or service version, pricing tier, usage units or request totals, applicable published prices, currency information, and any local formatting or file-handling resources.
-
-Every eligible system processes the same evaluation-audio duration. Dividing by that common duration therefore does not change the efficiency order within a category: ranking by adjusted total CPU core-hours, GPU-hours, or API cost gives the same order as ranking by the corresponding per-audio-hour value. The organizers retain the normalized values because they are easier to interpret and compare across evaluation releases.
+Teams report the relevant hardware or provider, resource count, runtime, batch size, peak memory, operating system, software/model versions, and supporting evidence. API costs use the provider's published list price; free credits, private discounts, and taxes do not change the ranked cost.
 
 ### Hybrid systems
 
-Systems using more than one of CPU, GPU, and external API for substantive model inference must report workload shares for all three categories; the shares must sum to 100%. Ordinary supporting CPU preprocessing, postprocessing, formatting, and file handling permitted under the GPU and API definitions do not by themselves make a system hybrid.
+A system using more than one of CPU, GPU, and external API for substantive inference reports workload shares totaling 100%. Supporting CPU preprocessing and file handling allowed under the GPU and API definitions do not by themselves make a system hybrid.
 
-The system is placed on the leaderboard corresponding to its largest reported workload share, even when that share is not greater than 50%. For example, shares of 40% GPU, 35% API, and 25% CPU place the system on the GPU board. A hybrid system appears on only that category's accuracy-efficiency leaderboard.
+The system enters the category with the largest workload share, even if that share is below 50%, and appears on only that category's accuracy–efficiency leaderboard.
 
-Its adjusted dominant-category resource use is:
+> **Adjusted resource use = measured dominant-category resource use / dominant workload share**
 
-**Adjusted resource use = measured dominant-category resource use / dominant workload share**
+For example, a system reporting 70% GPU workload and 2.1 measured GPU-hours receives:
 
-The workload share is expressed as a decimal. For example, if GPU inference represents 70% of the reported workload and the system uses 2.1 GPU-hours, its adjusted resource use is:
+> **2.1 / 0.70 = 3.0 adjusted GPU-hours**
 
-**2.1 GPU-hours / 0.70 = 3.0 adjusted GPU-hours**
+This is a ranking proxy, not a physical conversion between unlike resource types. Teams must disclose all actual CPU, GPU, and API use and explain how workload shares were estimated. Training and fine-tuning costs are reported separately and do not count toward inference efficiency.
 
-The GPU efficiency value is then 3.0 divided by the common evaluation-audio hours. The same adjustment applies to CPU core-hours or published-list-price API cost when CPU or API is the largest category. This adjusted value is a ranking proxy under the assumption that the dominant resource performed the entire workload; it is not a physical conversion between unlike resource types.
+### Efficiency report
 
-Teams must disclose all actual CPU, GPU, and API use, explain how they estimated each workload share, and retain supporting logs. The organizers may audit the reported shares and resource totals.
-
-Training and fine-tuning costs are reported separately and do not count toward the inference-efficiency score.
-
-### Reporting template
-
-Each category entry must include one completed efficiency report. The shared template records team and submission identifiers, evaluation-audio duration, complete-pipeline runtime, batch size, hardware or API usage, peak memory, software/model versions, supporting evidence, and the final calculated efficiency value.
+Each category entry requires a completed efficiency report covering team and submission identifiers, evaluation duration, complete-pipeline runtime, batch size, hardware or API usage, peak memory, software/model versions, evidence, and the calculated efficiency value.
 
 <p><a class="button" href="{{ '/assets/templates/mosaic-efficiency-report-template.yml' | relative_url }}" download="mosaic-efficiency-report-template.yml">Download the YAML report template <span aria-hidden="true">↓</span></a></p>
 
-Complete every category section used by the system. Pure systems report a 100% share for one category; hybrid systems complete all applicable sections and the dominant-category adjustment fields. The template is versioned and may receive field-level refinements before the evaluation platform opens.
+Pure systems report a 100% share for one category. Hybrid systems complete every applicable section and the dominant-category adjustment fields. The template may receive field-level refinements before the evaluation platform opens.
 
 ## Eligibility and reproducibility
 
-Eligible submissions must provide all three task outputs for every required test utterance, disclose external resources, and submit a complete cost report. Organizers may audit top-ranked and randomly sampled submissions. Systems that cannot substantiate their reported results or costs within the published verification criteria may be excluded from the official rankings and published challenge results.
+Eligible submissions must:
 
-Field-level refinements to the reporting template and audit thresholds remain preliminary and will be published before the challenge opens.
+- provide all three task outputs for every required test utterance;
+- disclose external data, pretrained models, services, and other resources; and
+- submit a complete efficiency report.
+
+Organizers may audit top-ranked and randomly sampled submissions. Systems that cannot substantiate their reported results or resource use under the published verification criteria may be excluded from official rankings and challenge results.

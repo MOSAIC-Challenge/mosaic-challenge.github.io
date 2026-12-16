@@ -180,6 +180,17 @@ button { color: inherit; }
 .prose pre { max-width: 100%; overflow-x: auto; padding-bottom: 6px; }
 .notice { margin: 28px 0; padding: 20px 23px; background: #eef7f8; border: 1px solid #badce3; border-radius: var(--radius-sm); }
 .notice strong { color: var(--ink); }
+.page-jump-links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 38px 0; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.page-jump-links strong { width: 100%; color: var(--ink); font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; }
+.page-jump-links a { font-size: .95rem; font-weight: 700; }
+.evaluation-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 28px 0; padding: 0; list-style: none; counter-reset: evaluation-step; }
+.evaluation-steps li { position: relative; min-height: 135px; padding: 22px 22px 20px 62px; background: var(--paper); border-top: 3px solid var(--blue); counter-increment: evaluation-step; }
+.evaluation-steps li::before { content: counter(evaluation-step); position: absolute; left: 20px; top: 20px; width: 28px; height: 28px; display: grid; place-items: center; color: var(--white); background: var(--blue); border-radius: 50%; font-size: .88rem; font-weight: 800; }
+.evaluation-steps strong { display: block; margin-bottom: 4px; color: var(--ink); }
+.evaluation-details { margin: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.evaluation-details summary { padding: 17px 2px; color: var(--ink); font-weight: 800; cursor: pointer; }
+.evaluation-details > div { padding: 0 2px 18px; }
+.evaluation-details > div > :first-child { margin-top: 0; }
 .table-wrap { overflow-x: auto; margin: 26px 0; border: 1px solid var(--line); border-radius: var(--radius-sm); }
 table { width: 100%; border-collapse: collapse; font-size: .97rem; }
 th, td { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
@@ -246,10 +257,12 @@ tbody tr:nth-child(even) { background: var(--paper); }
   .task-card { min-height: 0; }
   .task-card h3 { margin-top: 20px; }
   .task-detail-grid { grid-template-columns: 1fr; }
+  .evaluation-steps { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 700px) {
   body { font-size: 16px; }
+  .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .container { width: min(calc(100% - 30px), var(--container)); }
   .header-inner { min-height: 68px; }
   .brand-logo { width: 40px; height: 40px; }
