@@ -8,6 +8,8 @@
   url: /submission/
 - title: Dates
   url: /dates/
+- title: Organizers
+  url: /organizers/
 - title: Register
   url: /registration/
   emphasis: true
