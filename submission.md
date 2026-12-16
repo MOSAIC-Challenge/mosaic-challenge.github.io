@@ -1,6 +1,6 @@
 ---
 title: Submission Guidelines
-lead: "Prepare one schema-compatible JSON prediction for every blind-test WAV and package the complete set for validation and private scoring."
+lead: "Prepare one schema-compatible JSON prediction for every evaluation WAV and package the complete set for validation and private scoring."
 permalink: /submission/
 ---
 
@@ -8,7 +8,7 @@ permalink: /submission/
 
 ## Overview
 
-Participating teams will receive all blind-test WAV files and a release manifest, but not the reference JSON files. Teams must submit exactly one same-stem JSON prediction for every test WAV. Predictions are matched to the organizers' private references by `utterance_id` after structural and package-level validation.
+Participating teams will receive the evaluation WAV files and release manifest, but not the reference JSON files. Teams must submit exactly one same-stem JSON prediction for every evaluation WAV. Predictions are matched to the organizers' private references by `utterance_id` after structural and package-level validation.
 
 Each prediction must contain all three required outputs: a speaker-cluster assignment, token-level language labels, and the speech transcript. Teams cannot select a subset of tasks, and partial-task submissions are not eligible for an official ranking.
 
@@ -56,7 +56,7 @@ The participant JSON uses the same minimal structure as the reference:
 - Include lexical scoring units only.
 - Omit punctuation, laughter, noise, silence, fillers, partial-word markers, and annotation tags.
 - Use one concrete lowercase ISO 639-3 language code for every participant token.
-- Language-pair metadata is not provided for blind-test recordings. Systems must determine which languages are present and submit their best language prediction for every token.
+- Language-pair metadata is not provided for evaluation recordings. Systems must determine which languages are present and submit their best language prediction for every token.
 - Split clearly mixed-script forms into language-bearing scoring units. For example, `准备ing` becomes `准/cmn`, `备/cmn`, and `ing/eng`.
 - Do not include recording-level or token-level timestamps.
 
@@ -80,7 +80,7 @@ A structurally valid prediction that is scientifically wrong is scored normally:
 
 ## Submission attempts and official entries
 
-- Each team receives five submission attempts per computational category during blind evaluation.
+- Each team receives five submission attempts per computational category during evaluation.
 - An invalid upload is rejected but still consumes one attempt.
 - The best eligible submission from each team is retained as that team's single official result in the applicable category.
 - A team may enter separate complete systems in the CPU, GPU, and API categories.
@@ -88,7 +88,7 @@ A structurally valid prediction that is scientifically wrong is scored normally:
 
 ## Result visibility
 
-During blind evaluation, participants can view only their own results; other teams' results remain hidden. After evaluation closes, the organizers publish preliminary rankings using anonymous team IDs. A team may choose to associate its name and affiliation with its ID for the final public results.
+During evaluation, participants can view only their own results; other teams' results remain hidden. After evaluation closes, the organizers publish preliminary rankings using anonymous team IDs. A team may choose to associate its name and affiliation with its ID for the final public results.
 
 ## Participation requirements
 

@@ -111,9 +111,9 @@ For each language:
 
 The final transcription score is the unweighted mean of the language-level transcription accuracies.
 
-### Blind-test validation
+### Evaluation-package validation
 
-Participants receive the blind-test WAV files and release manifest, but not the reference JSON files. A valid submission contains exactly one same-stem JSON prediction for every test WAV. Predictions are matched to private references by `utterance_id` after schema and package validation.
+Participants receive the evaluation WAV files and release manifest, but not the reference JSON files. A valid submission contains exactly one same-stem JSON prediction for every evaluation WAV. Predictions are matched to private references by `utterance_id` after schema and package validation.
 
 <details class="evaluation-details">
   <summary>Text normalization and scoring units</summary>

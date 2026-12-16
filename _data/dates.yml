@@ -8,31 +8,15 @@
   status: confirmed
 - date: "30 December 2026"
   iso: "2026-12-30"
-  milestone: "Development leaderboard released"
+  milestone: "Leaderboard released"
   status: confirmed
-- date: "11 January 2027"
-  iso: "2027-01-11"
-  milestone: "Final rules, submission schema, efficiency template, and blind set confirmed"
-  status: confirmed
-- date: "15 January 2027"
-  iso: "2027-01-15"
-  milestone: "Blind evaluation audio and manifest released"
-  status: confirmed
-- date: "29 January 2027"
-  iso: "2027-01-29"
-  milestone: "System predictions and efficiency reports due"
+- date: "1 February 2027"
+  iso: "2027-02-01"
+  milestone: "Leaderboard and submissions close"
   status: confirmed
 - date: "2 February 2027"
   iso: "2027-02-02"
-  milestone: "Preliminary results sent to teams"
-  status: confirmed
-- date: "4 February 2027"
-  iso: "2027-02-04"
-  milestone: "Error reports and official final-entry nominations due"
-  status: confirmed
-- date: "5 February 2027"
-  iso: "2027-02-05"
-  milestone: "Challenge results frozen for paper preparation"
+  milestone: "Results and reports sent to teams"
   status: confirmed
 - date: "9 February 2027"
   iso: "2027-02-09"

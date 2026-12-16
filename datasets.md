@@ -39,13 +39,13 @@ Detected code-switching reflects the current token-language annotations: an utte
 </ul>
 {% endif %}
 
-Training data will include audio and reference JSON annotations. Blind-test audio will be released without its private reference JSON; participants will submit predictions in the same schema-compatible format for scoring.
+MOSAIC provides two public components: **training data** and **blind evaluation audio**. The training data include WAV audio and reference JSON annotations. The evaluation release includes WAV audio and a manifest, but no reference JSON or development split. Participants submit same-stem prediction JSON files for the evaluation recordings.
 
 ### Language-independent release design
 
-MOSAIC is intended to encourage multilingual systems that operate independently of a predefined language pair. The public packages therefore will not be divided into language-pair directories, and the blind-test manifest will not identify a language pair for each recording.
+MOSAIC is intended to encourage multilingual systems that operate independently of a predefined language pair. The public packages therefore will not be divided into language-pair directories, and the evaluation manifest will not identify a language pair for each recording.
 
-Training JSON files will provide the available reference transcript and token-level language annotations. Blind-test recordings will use opaque utterance identifiers and will be distributed without reference annotations or pair metadata. Participating systems must determine the languages present and produce the required speaker-clustering, token-language, and transcription outputs without being told which languages to expect.
+Training JSON files will provide the available reference transcript and token-level language annotations. Evaluation recordings will use opaque utterance identifiers and will be distributed without reference annotations or pair metadata. Participating systems must determine the languages present and produce the required speaker-clustering, token-language, and transcription outputs without being told which languages to expect.
 
 The organizers will retain private language metadata for stratified split construction, dataset auditing, diagnostic analysis, and scoring. It will not be supplied as an input feature to participating systems.
 
@@ -56,21 +56,21 @@ The blind evaluation set will be intentionally enriched for within-utterance cod
 ### Split construction procedure
 
 1. **Create leakage groups.** Join all material connected by speaker, source recording, session, duplicate or near-duplicate audio, or derived segments. A complete group can enter only one partition.
-2. **Reserve zero-shot material.** Keep all internally identified English–Japanese and English–Swahili groups out of the MOSAIC-provided training and development data.
+2. **Reserve zero-shot material.** Keep all internally identified English–Japanese and English–Swahili groups out of the MOSAIC-provided training data.
 3. **Select evaluation speakers.** Allocate approximately 15 hours of speaker-disjoint English–French material and, for other eligible data, normally assign about 20% of speakers to evaluation. Adjust the proportion when needed to retain at least 10 evaluation speakers, 100 utterances, and two recordings per evaluation speaker within each internally audited combination.
 4. **Increase code-switching coverage.** Prefer evaluation groups with reliable within-utterance switching, diverse switch points, coverage of both languages, and varied recording conditions. Keep all eligible recordings from a selected evaluation speaker rather than selecting only that speaker's code-switched utterances.
 5. **Audit and freeze.** Check speaker and source leakage, duration, utterance and speaker counts, code-switching and switch-point coverage, reference ambiguity, and recording-condition diversity. Publish the split under a versioned release while retaining the detailed assignment and language metadata in the organizers' internal manifest.
 
 ## Release components
 
-MOSAIC will provide separate packages for the following splits:
+MOSAIC will provide the following two public release components:
 
-| Split | Audio | Reference JSON | Intended use |
+| Component | Audio | Reference JSON | Intended use |
 | --- | --- | --- | --- |
-| Training | Included | Included | System training and local development. |
-| Blind test | Included | Withheld | Final predictions submitted for private scoring. |
+| Training data | Included | Included | System training and local experimentation. |
+| Evaluation audio | Included | Withheld | Predictions submitted for private scoring. |
 
-Each release will be accompanied by a manifest identifying its version, split, utterance IDs, and audio basenames. The training package will include the corresponding reference JSON files. The organizers will retain the blind-test reference JSON files and language metadata privately.
+Each release will be accompanied by a manifest identifying its version, component, utterance IDs, and audio basenames. The training package will include the corresponding reference JSON files. The organizers will retain the evaluation reference JSON files and language metadata privately.
 
 ## Release metadata
 
@@ -94,7 +94,7 @@ After downloading, participants should verify the checksum before extracting the
 
 ## Package format
 
-Release packages will use opaque utterance identifiers and will not group recordings by language pair. Each training utterance will have a same-stem WAV and reference JSON file. The blind-test package will contain the WAV files and release manifest, but its reference JSON files and language metadata will remain private.
+Release packages will use opaque utterance identifiers and will not group recordings by language pair. Each training utterance will have a same-stem WAV and reference JSON file. The evaluation package will contain the WAV files and release manifest, but its reference JSON files and language metadata will remain private.
 
 An illustrative release layout is shown below. Archive names will be published with the frozen release.
 
@@ -108,14 +108,14 @@ mosaic-training/
     ├── utt_k7m4q2x5n6pv3d6f.json
     └── utt_b6n2q5t4v7m3x5kc.json
 
-mosaic-blind-test/
+mosaic-evaluation/
 ├── manifest.json
 └── audio/
     ├── utt_h3p7v2m9q4w6n8kd.wav
     └── utt_t4m7q2v6k9n3x5bc.wav
 ```
 
-| File | Training package | Blind-test package |
+| File | Training package | Evaluation package |
 | --- | --- | --- |
 | WAV audio | Included | Included |
 | Reference JSON | Included | Withheld |
@@ -142,7 +142,7 @@ The `tokens` array contains the ordered lexical scoring units and is authoritati
 
 {% include amb-scoring-note.html %}
 
-For the blind test, teams will create one same-stem prediction JSON for every supplied WAV and return all three required outputs: a speaker-cluster assignment, token-level language labels, and a transcript. See the [Submission Guidelines]({{ '/submission/' | relative_url }}) for the prediction fields, packaging rules, and validation requirements. The machine-readable [JSON Schema]({{ '/schema.json' | relative_url }}) defines the shared per-utterance structure.
+For evaluation, teams will create one same-stem prediction JSON for every supplied WAV and return all three required outputs: a speaker-cluster assignment, token-level language labels, and a transcript. See the [Submission Guidelines]({{ '/submission/' | relative_url }}) for the prediction fields, packaging rules, and validation requirements. The machine-readable [JSON Schema]({{ '/schema.json' | relative_url }}) defines the shared per-utterance structure.
 
 ## Licensing and responsible use
 

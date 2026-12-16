@@ -14,7 +14,7 @@ metrics:
   - label: "Language pairs with detected code-switching"
     value: "28"
 split:
-  target: "Speaker-disjoint training and blind-test partitions"
+  target: "Speaker-disjoint training data and blind evaluation audio"
   note: "All recordings from the same speaker will remain within one partition. Source recordings, sessions, duplicate or near-duplicate audio, and related segments will also remain together. Assignments will use a fixed seed and a versioned internal manifest."
   rules:
     - "English–Japanese and English–Swahili are reserved entirely for zero-shot evaluation and excluded from MOSAIC-provided training data."
