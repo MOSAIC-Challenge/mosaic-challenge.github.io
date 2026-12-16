@@ -23,7 +23,7 @@ The prepared collection brings together sentence-level multilingual and code-swi
   </table>
 </div>
 
-Detected code-switching reflects the current token-language annotations. These aggregate figures will be superseded by frozen, split-specific statistics when the release packages are published.
+Detected code-switching reflects the current token-language annotations: an utterance is counted when both languages declared for the recording occur among its concrete token labels. Under this definition, 76,310 utterances (13.40%) contain detected within-utterance code-switching. Of these, 70,345 utterances (12.35% of the full collection) contain at least one adjacent, directly scoreable switch point. These aggregate figures will be superseded by frozen, split-specific statistics when the release packages are published.
 
 ## Train/test split
 
