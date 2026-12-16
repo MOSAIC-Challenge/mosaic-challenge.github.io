@@ -213,9 +213,6 @@ tbody tr:nth-child(even) { background: var(--paper); }
 .organizer-card__affiliation { margin: 0 0 18px; color: var(--muted); font-size: .96rem; }
 .organizer-card p { font-size: .98rem; }
 .organizer-card a { font-size: .96rem; font-weight: 700; }
-.faq-list details { margin-bottom: 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
-.faq-list summary { color: var(--ink); font-weight: 800; cursor: pointer; }
-.faq-list details p { margin-bottom: 0; }
 
 /* Footer */
 .site-footer { padding-block: 70px 24px; color: #c9d7e1; background: var(--ink-deep); }

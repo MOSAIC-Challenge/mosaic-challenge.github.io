@@ -1,5 +1,5 @@
-status: "Current internal candidate pool"
-status_note: "Additional planned data, final filtering, licensing review, evaluation audit, and split construction remain in progress. These figures will change before release."
+status: "Release preparation in progress"
+status_note: "Final filtering, licensing review, evaluation audit, and split construction are in progress. Frozen split-specific statistics, archive sizes, and checksums will be published with the release packages."
 metrics:
   - label: "Language pairs"
     value: "29"
@@ -14,5 +14,11 @@ metrics:
   - label: "Language pairs with detected code-switching"
     value: "18"
 split:
-  target: "Approximately 80% training and 20% blind test"
-  note: "The split will be speaker-disjoint and language-aware: no speaker will occur in both partitions, and selected language conditions will be held out from training to test generalization. Exact counts may shift to preserve these constraints."
+  target: "Speaker-disjoint training and blind-test partitions"
+  note: "All source recordings, sessions, duplicate audio, and related segments will remain within one partition. Assignments will use a fixed seed and a versioned split manifest."
+  rules:
+    - "English–Japanese and English–Swahili are reserved entirely for zero-shot evaluation and excluded from MOSAIC-provided training data."
+    - "English–French contributes approximately 15 hours to the blind evaluation set."
+    - "For other eligible language pairs, approximately 20% of speakers are assigned to blind evaluation and 80% to training."
+    - "A language pair is eligible for blind evaluation when it contains at least 10 speakers, 100 utterances, and at least two recordings per evaluation speaker; other pairs remain training-only."
+    - "The split will preserve representative distributions of duration, code-switching, reference ambiguity, speakers, and recording conditions where the constraints permit."

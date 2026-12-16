@@ -10,8 +10,6 @@
       url: /registration/
     - title: Submission Guidelines
       url: /submission/
-    - title: FAQ
-      url: /faq/
 - title: Resources
   children:
     - title: Dataset Download
