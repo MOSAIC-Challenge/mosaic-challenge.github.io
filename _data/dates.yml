@@ -4,7 +4,11 @@
   status: confirmed
 - date: "22 December 2026"
   iso: "2026-12-22"
-  milestone: "Dataset split frozen; training and development data, toolkit, baseline instructions, and development leaderboard released"
+  milestone: "Dataset released"
+  status: confirmed
+- date: "30 December 2026"
+  iso: "2026-12-30"
+  milestone: "Development leaderboard released"
   status: confirmed
 - date: "11 January 2027"
   iso: "2027-01-11"
