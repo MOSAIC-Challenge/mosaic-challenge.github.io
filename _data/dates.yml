@@ -14,17 +14,17 @@
   iso: "2027-01-15"
   milestone: "Blind evaluation audio and manifest released"
   status: confirmed
-- date: "25 January 2027"
-  iso: "2027-01-25"
-  milestone: "System predictions and efficiency reports due"
-  status: confirmed
 - date: "29 January 2027"
   iso: "2027-01-29"
-  milestone: "Preliminary results sent to teams"
+  milestone: "System predictions and efficiency reports due"
   status: confirmed
 - date: "2 February 2027"
   iso: "2027-02-02"
-  milestone: "Corrections and team-nominated final entries due"
+  milestone: "Preliminary results sent to teams"
+  status: confirmed
+- date: "4 February 2027"
+  iso: "2027-02-04"
+  milestone: "Error reports and official final-entry nominations due"
   status: confirmed
 - date: "5 February 2027"
   iso: "2027-02-05"
