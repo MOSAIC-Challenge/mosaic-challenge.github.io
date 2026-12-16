@@ -8,7 +8,7 @@ permalink: /datasets/
 
 ## Dataset overview
 
-The prepared collection brings together sentence-level multilingual and code-switched speech in the common MOSAIC WAV/JSON format. Each WAV contains one sentence-level, single-speaker recording. Constituent source-level composition is intentionally not published on the challenge website. The aggregate statistics below describe the collection before the final train/test split.
+The prepared collection brings together sentence-level multilingual and code-switched speech in the common MOSAIC WAV/JSON format. Each WAV contains one sentence-level, single-speaker recording. Constituent source-level composition is intentionally not published on the challenge website. The aggregate statistics below describe the collection before release packaging.
 
 <div class="table-wrap">
   <table>
@@ -23,58 +23,22 @@ The prepared collection brings together sentence-level multilingual and code-swi
   </table>
 </div>
 
-Detected code-switching reflects the current token-language annotations: an utterance is counted when both languages declared for the recording occur among its concrete token labels. Under this definition, 76,310 utterances (13.40%) contain detected within-utterance code-switching. Of these, 70,345 utterances (12.35% of the full collection) contain at least one adjacent, directly scoreable switch point. These aggregate figures will be superseded by frozen, split-specific statistics when the release packages are published.
-
-## Train/test split
-
-**Target:** {{ site.data.dataset.split.target }}.
-
-{{ site.data.dataset.split.note }}
-
-{% if site.data.dataset.split.rules %}
-<ul>
-  {% for rule in site.data.dataset.split.rules %}
-  <li>{{ rule }}</li>
-  {% endfor %}
-</ul>
-{% endif %}
-
-MOSAIC provides two public components: **training data** and **blind evaluation audio**. The training data include WAV audio and reference JSON annotations. The evaluation release includes WAV audio and a manifest, but no reference JSON or development split. Participants submit same-stem prediction JSON files for the evaluation recordings.
-
-### Language-independent release design
-
-MOSAIC is intended to encourage multilingual systems that operate independently of a predefined language pair. The public packages therefore will not be divided into language-pair directories, and the evaluation manifest will not identify a language pair for each recording.
-
-Training JSON files will provide the available reference transcript and token-level language annotations. Evaluation recordings will use opaque utterance identifiers and will be distributed without reference annotations or pair metadata. Participating systems must determine the languages present and produce the required speaker-clustering, token-language, and transcription outputs without being told which languages to expect.
-
-The organizers will retain private language metadata for stratified split construction, dataset auditing, diagnostic analysis, and scoring. It will not be supplied as an input feature to participating systems.
-
-### Code-switching coverage
-
-The blind evaluation set will be intentionally enriched for within-utterance code-switching. Evaluation-speaker selection will favor speakers with reliable code-switched recordings and diverse switch points while retaining their non-code-switched recordings. This produces a demanding code-switching evaluation without restricting the test set to code-switched speech.
-
-### Split construction procedure
-
-1. **Create leakage groups.** Join all material connected by speaker, source recording, session, duplicate or near-duplicate audio, or derived segments. A complete group can enter only one partition.
-2. **Reserve zero-shot material.** Keep all internally identified English–Japanese and English–Swahili groups out of the MOSAIC-provided training data.
-3. **Select evaluation speakers.** Allocate approximately 15 hours of speaker-disjoint English–French material and, for other eligible data, normally assign about 20% of speakers to evaluation. Adjust the proportion when needed to retain at least 10 evaluation speakers, 100 utterances, and two recordings per evaluation speaker within each internally audited combination.
-4. **Increase code-switching coverage.** Prefer evaluation groups with reliable within-utterance switching, diverse switch points, coverage of both languages, and varied recording conditions. Keep all eligible recordings from a selected evaluation speaker rather than selecting only that speaker's code-switched utterances.
-5. **Audit and freeze.** Check speaker and source leakage, duration, utterance and speaker counts, code-switching and switch-point coverage, reference ambiguity, and recording-condition diversity. Publish the split under a versioned release while retaining the detailed assignment and language metadata in the organizers' internal manifest.
+Detected code-switching reflects the current token-language annotations: an utterance is counted when both languages declared for the recording occur among its concrete token labels. Under this definition, 76,310 utterances (13.40%) contain detected within-utterance code-switching. Of these, 70,345 utterances (12.35% of the full collection) contain at least one adjacent, directly scoreable switch point. These aggregate figures will be superseded by frozen, release-specific statistics when the packages are published.
 
 ## Release components
 
-MOSAIC will provide the following two public release components:
+MOSAIC will provide two public components: **training data** and **evaluation audio**. There is no separate development-data release.
 
 | Component | Audio | Reference JSON | Intended use |
 | --- | --- | --- | --- |
 | Training data | Included | Included | System training and local experimentation. |
 | Evaluation audio | Included | Withheld | Predictions submitted for private scoring. |
 
-Each release will be accompanied by a manifest identifying its version, component, utterance IDs, and audio basenames. The training package will include the corresponding reference JSON files. The organizers will retain the evaluation reference JSON files and language metadata privately.
+Each release will be accompanied by a manifest identifying its version, component, utterance IDs, and audio basenames. The training package will include the corresponding reference JSON files. Evaluation references are withheld for private scoring.
 
 ## Release metadata
 
-The frozen release summary will report aggregate statistics for every public split, including:
+The frozen release summary will report aggregate statistics for every public component, including:
 
 - number of utterances and speakers;
 - total audio duration;
@@ -84,7 +48,7 @@ The frozen release summary will report aggregate statistics for every public spl
 - applicable license and attribution information; and
 - known limitations or exclusions.
 
-Split-specific values, archive sizes, and checksums will be added after the release is frozen and the published packages have been measured.
+Release-specific values, archive sizes, and checksums will be added after the packages are frozen and measured.
 
 ## Download and verification
 

@@ -11,19 +11,8 @@
     <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
       <ul>
         {% for item in site.data.navigation %}
-          <li class="{% if item.children %}has-submenu{% endif %}">
-            {% if item.children %}
-              <button class="submenu-toggle" type="button" aria-expanded="false">
-                {{ item.title }} <span aria-hidden="true">⌄</span>
-              </button>
-              <ul class="submenu">
-                {% for child in item.children %}
-                  <li><a href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
-                {% endfor %}
-              </ul>
-            {% else %}
-              <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
-            {% endif %}
+          <li{% if item.emphasis %} class="nav-cta"{% endif %}>
+            <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
           </li>
         {% endfor %}
       </ul>

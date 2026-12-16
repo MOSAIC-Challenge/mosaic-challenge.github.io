@@ -1,24 +1,13 @@
-- title: Home
+- title: Overview
   url: /
-- title: Challenge Tasks
-  url: /tasks/
-- title: Participate
-  children:
-    - title: Important Dates
-      url: /dates/
-    - title: Registration
-      url: /registration/
-    - title: Submission Guidelines
-      url: /submission/
-- title: Resources
-  children:
-    - title: Dataset Download
-      url: /datasets/
-    - title: Evaluation Plan
-      url: /evaluation/
-    - title: Baseline Systems
-      url: /baselines/
-    - title: Leaderboard
-      url: /leaderboard/
-- title: Organizers
-  url: /organizers/
+- title: Dataset
+  url: /datasets/
+- title: Evaluation
+  url: /evaluation/
+- title: Submit
+  url: /submission/
+- title: Dates
+  url: /dates/
+- title: Register
+  url: /registration/
+  emphasis: true
