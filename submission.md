@@ -16,14 +16,13 @@ No audio files should be returned with a submission. The final archive structure
 
 ## Required prediction files
 
-For a test file named `utt_k7m4q2x5n6pv3d6f.wav`, the submission must contain `utt_k7m4q2x5n6pv3d6f.json` in the corresponding language-pair directory:
+For a test file named `utt_k7m4q2x5n6pv3d6f.wav`, the submission must contain one same-stem prediction named `utt_k7m4q2x5n6pv3d6f.json`. Predictions are not grouped by language pair:
 
 ```text
 submission/
-├── eng-cmn/
-│   ├── utt_k7m4q2x5n6pv3d6f.json
-│   └── utt_h3p7v2m9q4w6n8kd.json
-└── eng-jpn/
+└── predictions/
+    ├── utt_k7m4q2x5n6pv3d6f.json
+    ├── utt_h3p7v2m9q4w6n8kd.json
     └── utt_b6n2q5t4v7m3x5kc.json
 ```
 
@@ -34,7 +33,6 @@ The participant JSON uses the same minimal structure as the reference:
   "utterance_id": "utt_k7m4q2x5n6pv3d6f",
   "audio": "utt_k7m4q2x5n6pv3d6f.wav",
   "speaker_id": "cluster_0042",
-  "language_pair": ["eng", "cmn"],
   "text": "...",
   "tokens": [
     {"token": "hello", "language": "eng"},
@@ -48,7 +46,6 @@ The participant JSON uses the same minimal structure as the reference:
 | `utterance_id` | Copy the identifier supplied for the test WAV. It must equal the WAV and JSON stems. |
 | `audio` | Copy the WAV basename, including `.wav`. Do not include a path. |
 | `speaker_id` | Supply one predicted speaker-cluster ID for the recording and reuse it consistently for recordings assigned to the same speaker. |
-| `language_pair` | Copy the two lowercase ISO 639-3 codes declared in the release manifest. |
 | `text` | Supply the system's human-readable transcript. |
 | `tokens` | Supply the ordered lexical scoring units and a concrete language label for every token. This array is authoritative for scoring. |
 
@@ -58,8 +55,8 @@ The participant JSON uses the same minimal structure as the reference:
 
 - Include lexical scoring units only.
 - Omit punctuation, laughter, noise, silence, fillers, partial-word markers, and annotation tags.
-- Use one concrete lowercase ISO 639-3 language code from the file's declared pair for every participant token.
-- If a token's language is difficult to determine, submit the system's best guess from the two declared languages.
+- Use one concrete lowercase ISO 639-3 language code for every participant token.
+- Language-pair metadata is not provided for blind-test recordings. Systems must determine which languages are present and submit their best language prediction for every token.
 - Split clearly mixed-script forms into language-bearing scoring units. For example, `准备ing` becomes `准/cmn`, `备/cmn`, and `ing/eng`.
 - Do not include recording-level or token-level timestamps.
 
@@ -73,8 +70,7 @@ The published JSON Schema checks the common per-file structure. The submission v
 - every prediction contains all three required task outputs;
 - there are no missing or extra utterances;
 - WAV, JSON, and `utterance_id` stems agree;
-- every language label belongs to the declared pair;
-- each pair agrees with the directory and release manifest;
+- every language label is a permitted lowercase ISO 639-3 code;
 - participant files contain no `amb` tokens; and
 - speaker-cluster identifiers are used consistently across files.
 

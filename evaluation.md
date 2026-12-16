@@ -42,10 +42,10 @@ Accuracy takes priority in every tie, and calculations use full unrounded values
 
 ## Language-balanced accuracy
 
-The submission is organized by language pair, but the headline accuracy score is calculated by **individual language**. Every evaluated language receives equal weight regardless of its number of recordings, tokens, or hours.
+The public test package does not identify language pairs. The private references assign scoring contributions to **individual languages**, and every evaluated language receives equal weight regardless of its number of recordings, tokens, or hours.
 
 <ol class="evaluation-steps">
-  <li><strong>Regroup by language.</strong> The scorer gathers the relevant contributions for each individual language across every pair containing that language.</li>
+  <li><strong>Group private references by language.</strong> After aligning a prediction with its private reference, the scorer gathers the relevant contributions for each individual language across the complete evaluation set.</li>
   <li><strong>Score each language.</strong> Speaker clustering, token language identification, switch points, and transcription are calculated separately for every evaluated language.</li>
   <li><strong>Macro-average languages.</strong> Each metric is averaged across the evaluated languages, giving every language one equal vote.</li>
   <li><strong>Combine the tasks.</strong> The three mandatory task scores receive equal one-third weights.</li>
@@ -55,7 +55,7 @@ For a metric `m` and `L` evaluated languages:
 
 > **Language-balanced metric = (m(1) + m(2) + … + m(L)) / L**
 
-For example, if the test set contains `eng-cmn` and `eng-spa`, English contributions from both directories are combined into one `eng` result. Mandarin and Spanish receive their own results. English appears in two pairs but still receives only one share of the macro-average.
+For example, suppose the private references contain English, Mandarin, and Spanish recordings, with English appearing alongside both other languages. All English contributions are combined into one `eng` result; Mandarin and Spanish receive their own results. English still receives only one share of the macro-average.
 
 Language-pair and overall micro-averaged results may be published as diagnostics. They do not affect the headline accuracy score.
 
@@ -68,7 +68,7 @@ Language-pair and overall micro-averaged results may be published as diagnostics
 | Switch-point identification | Exact aligned token boundaries are scored per language. Boundaries adjacent to `amb` are excluded because `amb` neither creates nor bridges a switch point. |
 | Transcription | Substitutions and deletions follow the reference unit's language. An insertion beside one language is assigned to it; an insertion exactly at a switch boundary is divided equally between the adjacent languages. |
 
-Some private reference tokens may be labeled `amb` when their language cannot be reliably distinguished. Participants must submit a concrete language from the recording's declared pair. Either declared language is correct for an `amb` reference token, and its scoring weight is divided equally between the two languages so the participant's choice cannot change the language balance.
+Some private reference tokens may be labeled `amb` when their language cannot be reliably distinguished. Participants must still submit a concrete language prediction. For an `amb` reference token, either language recorded in its private `accepted_languages` field is correct, and its scoring weight is divided equally between those languages so the participant's choice cannot change the language balance.
 
 The three task scores are then combined as:
 
@@ -135,7 +135,7 @@ Participants receive the blind-test WAV files and release manifest, but not the 
 
 ## Worked accuracy example
 
-Suppose the submission contains `eng-cmn` and `eng-spa`. The evaluator creates three language summaries: `eng` across both directories, `cmn` from `eng-cmn`, and `spa` from `eng-spa`.
+Suppose the private references contain English, Mandarin, and Spanish, with English represented across recordings containing both other languages. The evaluator creates three summaries: `eng` across all applicable recordings, `cmn`, and `spa`.
 
 | Language | Speaker B-cubed F1 | Token F1 | Switch-point F1 | MER | Transcription accuracy |
 | --- | ---: | ---: | ---: | ---: | ---: |

@@ -9,7 +9,6 @@
     "utterance_id",
     "audio",
     "speaker_id",
-    "language_pair",
     "text",
     "tokens"
   ],
@@ -33,26 +32,6 @@
       "maxLength": 128,
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
       "description": "One speaker or predicted speaker cluster for the whole WAV; reuse consistently across files."
-    },
-    "language_pair": {
-      "type": "array",
-      "minItems": 2,
-      "maxItems": 2,
-      "uniqueItems": true,
-      "items": {
-        "allOf": [
-          {
-            "type": "string",
-            "pattern": "^[a-z]{3}$"
-          },
-          {
-            "not": {
-              "enum": ["amb", "mul", "und", "zxx"]
-            }
-          }
-        ]
-      },
-      "description": "Canonical unordered pair of lowercase ISO 639-3 language codes."
     },
     "text": {
       "type": "string",
@@ -110,7 +89,7 @@
           "items": {
             "$ref": "#/$defs/iso_language"
           },
-          "description": "Reference files only. Both values must come from the declared language_pair."
+          "description": "Reference files only. Either listed language is accepted for this ambiguous token."
         }
       }
     },
