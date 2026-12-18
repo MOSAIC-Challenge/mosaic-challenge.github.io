@@ -75,7 +75,7 @@ A training reference uses the common per-utterance structure:
   "utterance_id": "utt_k7m4q2x5n6pv3d6f",
   "audio": "utt_k7m4q2x5n6pv3d6f.wav",
   "speaker_id": "speaker_0042",
-  "text": "hello 你",
+  "text": "hello你",
   "tokens": [
     {"token": "hello", "language": "eng"},
     {"token": "你", "language": "cmn"}

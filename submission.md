@@ -33,7 +33,7 @@ The participant JSON uses the same minimal structure as the reference:
   "utterance_id": "utt_k7m4q2x5n6pv3d6f",
   "audio": "utt_k7m4q2x5n6pv3d6f.wav",
   "speaker_id": "cluster_0042",
-  "text": "...",
+  "text": "hello你",
   "tokens": [
     {"token": "hello", "language": "eng"},
     {"token": "你", "language": "cmn"}
