@@ -55,7 +55,7 @@ The participant JSON uses the same minimal structure as the reference:
 
 - Include lexical scoring units only.
 - Omit punctuation, laughter, noise, silence, fillers, partial-word markers, and annotation tags.
-- Use one concrete lowercase ISO 639-3 language code for every participant token.
+- Use lowercase three-letter ISO 639-3 language codes. Codes can be verified in the [official ISO 639-3 code table](https://iso639-3.sil.org/code_tables/639/data).
 - Language-pair metadata is not provided for evaluation recordings. Systems must determine which languages are present and submit their best language prediction for every token.
 - Split clearly mixed-script forms into language-bearing scoring units. For example, `准备ing` becomes `准/cmn`, `备/cmn`, and `ing/eng`.
 - Do not include recording-level or token-level timestamps.
