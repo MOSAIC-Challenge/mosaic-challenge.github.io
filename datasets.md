@@ -113,3 +113,19 @@ For evaluation, teams submit one UTF-8 file named `predictions.jsonl` containing
 {% include training-data-policy.html %}
 
 Access to the files does not grant redistribution rights. Source-specific terms apply. Public utterance and reference-speaker identifiers are opaque. Source identifiers and anonymization mappings remain in restricted internal records and are not distributed.
+
+## Citation
+
+If you use the MOSAIC dataset, please cite the versioned dataset release below. Once the MOSAIC dataset or challenge paper becomes available, please cite that paper in addition to this dataset release. Citing MOSAIC does not replace citations required by constituent source corpora.
+
+```bibtex
+@misc{mosaic_challenge_2026_dataset,
+  author       = {{MOSAIC Challenge Organizers}},
+  title        = {{MOSAIC-2027-v2}: Multilingual and Code-Switched
+                  Speech for the MOSAIC Interspeech 2027 Challenge},
+  year         = {2026},
+  publisher    = {Hugging Face},
+  version      = {2},
+  url          = {https://huggingface.co/datasets/MOSAIC-Challenge/MOSAIC-2027-v2}
+}
+```
