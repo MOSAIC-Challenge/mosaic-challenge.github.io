@@ -1,6 +1,6 @@
 ---
 title: Submission Guidelines
-lead: "Prepare one schema-compatible JSON prediction for every evaluation WAV and package the complete set for validation and private scoring."
+lead: "Prepare one complete JSONL submission with one schema-compatible prediction object per blind-test utterance."
 permalink: /submission/
 ---
 
@@ -8,43 +8,34 @@ permalink: /submission/
 
 ## Overview
 
-Participating teams will receive the evaluation WAV files and release manifest, but not the reference JSON files. Teams must submit exactly one same-stem JSON prediction for every evaluation WAV. Predictions are matched to the organizers' private references by `utterance_id` after structural and package-level validation.
+Participating teams receive the blind-test WAV files and `manifest.jsonl`, but not the reference JSON files. Teams must submit one UTF-8 file named `predictions.jsonl` containing exactly one complete JSON object per blind-test utterance. Predictions are matched to the organizers' private references by `utterance_id` after structural and package-level validation.
 
 Each prediction must contain all three required outputs: a speaker-cluster assignment, token-level language labels, and the speech transcript. Teams cannot select a subset of tasks, and partial-task submissions are not eligible for an official ranking.
 
-No audio files should be returned with a submission. The final archive structure and platform-specific packaging instructions will be added here when the submission platform is confirmed.
+No audio files should be returned with a submission. The platform-specific upload procedure will be added here when the submission platform is confirmed.
 
-## Required prediction files
+## Required prediction file
 
-For a test file named `utt_k7m4q2x5n6pv3d6f.wav`, the submission must contain one same-stem prediction named `utt_k7m4q2x5n6pv3d6f.json`. Predictions are not grouped by language pair:
+Submit exactly one file containing 50,685 lines:
 
 ```text
 submission/
-└── predictions/
-    ├── utt_k7m4q2x5n6pv3d6f.json
-    ├── utt_h3p7v2m9q4w6n8kd.json
-    └── utt_b6n2q5t4v7m3x5kc.json
+└── predictions.jsonl
 ```
 
-The participant JSON uses the same minimal structure as the reference:
+Each non-empty line must be an independent JSON object. Include every ID from the blind `manifest.jsonl` exactly once. Do not wrap the records in an outer array, and do not place commas between lines. Separate JSON files per recording are not accepted.
 
-```json
-{
-  "utterance_id": "utt_k7m4q2x5n6pv3d6f",
-  "audio": "utt_k7m4q2x5n6pv3d6f.wav",
-  "speaker_id": "cluster_0042",
-  "text": "hello你",
-  "tokens": [
-    {"token": "hello", "language": "eng"},
-    {"token": "你", "language": "cmn"}
-  ]
-}
+Two illustrative lines from one `predictions.jsonl` file are shown below:
+
+```jsonl
+{"utterance_id":"utt_abcdefghijklmnop","audio":"utt_abcdefghijklmnop.wav","speaker_id":"cluster_7","text":"hello bonjour","tokens":[{"token":"hello","language":"eng"},{"token":"bonjour","language":"fra"}]}
+{"utterance_id":"utt_qrstuvwxyzabcdef","audio":"utt_qrstuvwxyzabcdef.wav","speaker_id":"cluster_2","text":"thank you","tokens":[{"token":"thank","language":"eng"},{"token":"you","language":"eng"}]}
 ```
 
 | Field | Submission requirement |
 | --- | --- |
-| `utterance_id` | Copy the identifier supplied for the test WAV. It must equal the WAV and JSON stems. |
-| `audio` | Copy the WAV basename, including `.wav`. Do not include a path. |
+| `utterance_id` | Copy the identifier from the blind manifest. It must exactly match the audio filename without `.wav`, including capitalization. |
+| `audio` | Copy the WAV filename from the manifest, including `.wav` and without a directory path. |
 | `speaker_id` | Supply one predicted speaker-cluster ID for the recording and reuse it consistently for recordings assigned to the same speaker. |
 | `text` | Supply the system's human-readable transcript. |
 | `tokens` | Supply the ordered lexical scoring units and a concrete language label for every token. This array is authoritative for scoring. |
@@ -64,17 +55,17 @@ The participant JSON uses the same minimal structure as the reference:
 
 ## Package validation
 
-The published JSON Schema checks the common per-file structure. The submission validator will additionally require that:
+The published JSON Schema checks each line's prediction object. The submission validator will additionally require that:
 
-- every expected test WAV has exactly one prediction JSON;
+- `predictions.jsonl` contains exactly one object for every expected blind-test WAV;
 - every prediction contains all three required task outputs;
 - there are no missing or extra utterances;
-- WAV, JSON, and `utterance_id` stems agree;
+- `audio` and `utterance_id` agree with the blind manifest;
 - every language label is a permitted lowercase ISO 639-3 code;
 - participant files contain no `amb` tokens; and
 - speaker-cluster identifiers are used consistently across files.
 
-Submissions that fail structural, schema, coverage, or task-completeness validation are rejected and receive no score. Missing prediction files, missing task outputs, malformed JSON, schema violations, duplicate or unknown utterance IDs, invalid language labels, and participant-produced `amb` labels are validation failures. The organizers do not insert default predictions or assign a substitute zero score.
+Submissions that fail structural, schema, coverage, or task-completeness validation are rejected and receive no score. A missing or malformed `predictions.jsonl`, missing task outputs, malformed JSON lines, schema violations, duplicate or unknown utterance IDs, invalid language labels, and participant-produced `amb` labels are validation failures. The organizers do not insert default predictions or assign a substitute zero score.
 
 A structurally valid prediction that is scientifically wrong is scored normally: incorrect speaker clusters, token languages, switch points, and transcript units reduce the corresponding metrics. The organizers plan to provide an automated validator so teams can check structure, filenames, coverage, and language labels before upload.
 
