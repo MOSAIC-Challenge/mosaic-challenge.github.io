@@ -182,7 +182,7 @@ Every eligible system processes the same evaluation-audio duration. Normalizing 
 | Preprocessing | Model downloading |
 | Inference | Training and fine-tuning |
 | Postprocessing | Manual development time |
-| Writing final JSON files | — |
+| Writing final `predictions.jsonl` | — |
 | API retries and failed requests | — |
 
 Teams report the relevant hardware or provider, resource count, runtime, batch size, peak memory, operating system, software/model versions, and supporting evidence. API costs use the provider's published list price; free credits, private discounts, and taxes do not change the ranked cost.
@@ -203,11 +203,11 @@ This is a ranking proxy, not a physical conversion between unlike resource types
 
 ### Efficiency report
 
-Each category entry requires a completed efficiency report covering team and submission identifiers, evaluation duration, complete-pipeline runtime, batch size, hardware or API usage, peak memory, software/model versions, evidence, and the calculated efficiency value.
+Each submission ZIP contains `predictions.jsonl`, a completed `efficiency-report.yml`, and a strict three-line `efficiency.txt` summary. The YAML report covers team and submission identifiers, evaluation duration, complete-pipeline runtime, batch size, hardware or API usage, peak memory, software/model versions, evidence, workload accounting, and the calculated efficiency value. The TXT summary supplies the computational category, adjusted efficiency, and matching unit for leaderboard processing.
 
 <p><a class="button" href="{{ '/assets/templates/mosaic-efficiency-report-template.yml' | relative_url }}" download="mosaic-efficiency-report-template.yml">Download the YAML report template <span aria-hidden="true">↓</span></a></p>
 
-Pure systems report a 100% share for one category. Hybrid systems complete every applicable section and the dominant-category adjustment fields. The template may receive field-level refinements before the evaluation platform opens.
+The permitted category/unit pairs are `CPU` with `core_hours_per_audio_hour`, `GPU` with `gpu_hours_per_audio_hour`, and `API` with `usd_per_audio_hour`. Pure systems report a 100% share for one category. Hybrid systems complete every applicable section and the dominant-category adjustment fields. See the [Submission Guidelines]({{ '/submission/' | relative_url }}) for the exact package structure, TXT examples, and validation rules. The template may receive field-level refinements before the evaluation platform opens.
 
 ## Eligibility and reproducibility
 
@@ -215,6 +215,6 @@ Eligible submissions must:
 
 - provide all three task outputs for every required test utterance;
 - disclose external data, pretrained models, services, and other resources; and
-- submit a complete efficiency report.
+- submit a complete and internally consistent efficiency report and summary.
 
 Organizers may audit top-ranked and randomly sampled submissions. Systems that cannot substantiate their reported results or resource use under the published verification criteria may be excluded from official rankings and challenge results.

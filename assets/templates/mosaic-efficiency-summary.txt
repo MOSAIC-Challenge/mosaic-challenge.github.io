@@ -1,0 +1,3 @@
+category=GPU
+adjusted_efficiency=0.05003
+unit=gpu_hours_per_audio_hour
