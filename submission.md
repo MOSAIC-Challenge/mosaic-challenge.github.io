@@ -1,6 +1,6 @@
 ---
-title: Submission Guidelines
-lead: "Prepare one complete JSONL submission with one schema-compatible prediction object per blind-test utterance."
+title: Submit and Leaderboard
+lead: "Prepare a complete MOSAIC submission, upload it through Codabench, and follow the challenge results."
 permalink: /submission/
 ---
 
@@ -10,8 +10,15 @@ permalink: /submission/
 
 <div class="button-row">
   <a class="button" href="{{ site.data.challenge.links.codabench }}">Open MOSAIC on Codabench <span aria-hidden="true">↗</span></a>
-  <a class="button" href="{{ '/leaderboard/' | relative_url }}">Leaderboard information</a>
 </div>
+
+## Codabench submissions and results
+
+Codabench is the official platform for uploading evaluation submissions and viewing MOSAIC results. Its **Files** section provides the starting kit, **My Submissions** accepts the completed ZIP package while the evaluation phase is active, and **Results** displays the available rankings and metric columns.
+
+The main leaderboard orders eligible systems by language-balanced overall accuracy. Separate CPU, GPU, and API leaderboards combine accuracy rank and efficiency rank using the confirmed 75%–25% ranking formula. See the [Evaluation Plan]({{ '/evaluation/' | relative_url }}) for metric definitions, efficiency accounting, and tie handling.
+
+During evaluation, participants can view only their own results. Preliminary public rankings will use anonymous team identifiers. Final public results may associate a team name and affiliation with its identifier when the team chooses to do so.
 
 ## Overview
 
@@ -150,10 +157,6 @@ A structurally valid prediction that is scientifically wrong is scored normally:
 - The best eligible submission from each team is retained as that team's single official result in the applicable category.
 - A team may enter separate complete systems in the CPU, GPU, and API categories.
 - Every category entry must provide all three required task outputs and its own efficiency report.
-
-## Result visibility
-
-During evaluation, participants can view only their own results; other teams' results remain hidden. After evaluation closes, the organizers publish preliminary rankings using anonymous team IDs. A team may choose to associate its name and affiliation with its ID for the final public results.
 
 ## Participation requirements
 
