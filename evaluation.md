@@ -4,7 +4,7 @@ lead: "MOSAIC gives every evaluated language equal weight in accuracy and ranks 
 permalink: /evaluation/
 ---
 
-<div class="notice"><strong>Protocol status:</strong> The accuracy metrics, language weighting, task weights, computational categories, hybrid-system accounting, and ranking formula are confirmed. Platform procedures and audit thresholds will be published before evaluation opens.</div>
+<div class="notice"><strong>Protocol status:</strong> The accuracy metrics, language weighting, task weights, computational categories, hybrid-system accounting, and ranking formula are confirmed. Submissions and results are hosted on <a href="{{ site.data.challenge.links.codabench }}">Codabench</a>.</div>
 
 ## Leaderboards and final ranking
 

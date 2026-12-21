@@ -4,7 +4,14 @@ lead: "Prepare one complete JSONL submission with one schema-compatible predicti
 permalink: /submission/
 ---
 
-{% include placeholder.html title="Submission platform in preparation" text="The three-file submission package described below is confirmed. The platform-specific upload procedure and validation utility will be published before evaluation begins." link="/dates/" %}
+<div class="notice">
+  <strong>Submission platform:</strong> MOSAIC submissions and results are hosted on Codabench. The evaluation phase opens on 30 December 2026. Teams may review the competition, download the starting kit, and prepare their package now.
+</div>
+
+<div class="button-row">
+  <a class="button" href="{{ site.data.challenge.links.codabench }}">Open MOSAIC on Codabench <span aria-hidden="true">↗</span></a>
+  <a class="button" href="{{ '/leaderboard/' | relative_url }}">Leaderboard information</a>
+</div>
 
 ## Overview
 
@@ -156,4 +163,4 @@ Systems must operate automatically. Participants must disclose pretrained models
 
 Participants seeking inclusion on a CPU, GPU, or API accuracy-efficiency leaderboard must also submit a complete self-reported inference-cost record. CPU reports support the calculation of physical core-hours per audio hour; GPU reports support GPU-hours per audio hour; API reports apply the provider's published list price to reported evaluation usage and support USD per audio hour. Hybrid systems report CPU, GPU, and API workload shares totaling 100% and enter the category with the largest share. Their measured dominant-category resource use is divided by that share to obtain the adjusted ranking value. Training and fine-tuning costs are reported separately from evaluation-time inference costs.
 
-The platform procedure and audit process remain in preparation. The reporting template is available as a versioned draft and may receive field-level refinements before evaluation opens.
+Upload the completed ZIP through **My Submissions** on Codabench after the evaluation phase opens. The reporting template may receive field-level refinements before evaluation opens; any revision will be announced on the challenge website and reflected in the starting kit.
