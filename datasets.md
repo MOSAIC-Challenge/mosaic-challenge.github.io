@@ -110,4 +110,6 @@ For evaluation, teams submit one UTF-8 file named `predictions.jsonl` containing
 
 ## Licensing and responsible use
 
+{% include training-data-policy.html %}
+
 Access to the files does not grant redistribution rights. Source-specific terms apply. Public utterance and reference-speaker identifiers are opaque. Source identifiers and anonymization mappings remain in restricted internal records and are not distributed.

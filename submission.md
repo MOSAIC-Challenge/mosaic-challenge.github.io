@@ -83,7 +83,9 @@ During evaluation, participants can view only their own results; other teams' re
 
 ## Participation requirements
 
-Systems must operate automatically. Participants will be required to disclose external data, pretrained models, services, and other resources, and to provide enough information to support reproducibility checks. Selected submissions may be asked for additional implementation materials.
+{% include training-data-policy.html %}
+
+Systems must operate automatically. Participants must disclose pretrained models, services, and other resources and provide enough information to support reproducibility checks. Selected submissions may be asked for additional implementation materials.
 
 Participants seeking inclusion on a CPU, GPU, or API accuracy-efficiency leaderboard must also submit a complete self-reported inference-cost record. CPU reports support the calculation of physical core-hours per audio hour; GPU reports support GPU-hours per audio hour; API reports apply the provider's published list price to reported evaluation usage and support USD per audio hour. Hybrid systems report CPU, GPU, and API workload shares totaling 100% and enter the category with the largest share. Their measured dominant-category resource use is divided by that share to obtain the adjusted ranking value. Training and fine-tuning costs are reported separately from evaluation-time inference costs.
 
