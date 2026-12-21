@@ -119,6 +119,7 @@ Access to the files does not grant redistribution rights. Source-specific terms 
 If you use the MOSAIC dataset, please cite the versioned dataset release below. Once the MOSAIC dataset or challenge paper becomes available, please cite that paper in addition to this dataset release. Citing MOSAIC does not replace citations required by constituent source corpora.
 
 ```bibtex
+{% raw %}
 @misc{mosaic_challenge_2026_dataset,
   author       = {{MOSAIC Challenge Organizers}},
   title        = {{MOSAIC-2027-v2}: Multilingual and Code-Switched
@@ -128,4 +129,5 @@ If you use the MOSAIC dataset, please cite the versioned dataset release below. 
   version      = {2},
   url          = {https://huggingface.co/datasets/MOSAIC-Challenge/MOSAIC-2027-v2}
 }
+{% endraw %}
 ```
