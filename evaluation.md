@@ -76,6 +76,8 @@ The three task scores are then combined as:
 
 ## Accuracy components
 
+[Compare the two organizer baselines]({{ '/baselines/' | relative_url }}) on the MOSAIC {{ site.data.dataset.version }} blind test set.
+
 All three tasks are mandatory. A system must provide complete speaker-clustering, token-level language-identification, and speech-recognition outputs for every required test recording.
 
 | Task | Language-balanced score | Share of overall accuracy |

@@ -4,6 +4,8 @@
   url: /datasets/
 - title: Evaluation
   url: /evaluation/
+- title: Baselines
+  url: /baselines/
 - title: Submit
   url: /submission/
 - title: Dates
