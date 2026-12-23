@@ -121,7 +121,7 @@ If you use the MOSAIC dataset, please cite the versioned dataset release below. 
 ```bibtex
 {% raw %}
 @misc{mosaic_challenge_2026_dataset,
-  author       = {{MOSAIC Challenge Organizers}},
+  author       = {Hongchen Wu and Yixin Gu and Xiangbo Zhang and Xiaoxu Ma and Zirong Li},
   title        = {{MOSAIC-2027-v2}: Multilingual and Code-Switched
                   Speech for the MOSAIC Interspeech 2027 Challenge},
   year         = {2026},
