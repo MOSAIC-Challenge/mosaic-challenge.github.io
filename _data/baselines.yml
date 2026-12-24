@@ -1,12 +1,17 @@
 whisper:
   name: "Whisper + fastText"
   overall: "47.52%"
+  gpu_hours: "1.2872"
+  gpu_hours_per_audio_hour: "0.03380"
+  cpu_core_hours: "6.699"
+  clustering_core_hours: "0.371"
 astra:
   name: "GPT-6.3 Astra"
   overall: "58.03%"
   estimated_api_cost: "$137.99"
   cost_per_audio_hour: "$3.62"
   active_time: "2 hours and 32 minutes"
+  client_cpu_hours_lower_bound: "0.093"
 metrics:
   - name: "Speaker clustering (B³ F1)"
     whisper: "50.76%"
