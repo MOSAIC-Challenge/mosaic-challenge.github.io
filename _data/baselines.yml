@@ -25,6 +25,6 @@ metrics:
   - name: "Language identification"
     whisper: "45.75%"
     astra: "57.09%"
-  - name: "ASR accuracy"
+  - name: "Transcription accuracy"
     whisper: "46.05%"
     astra: "66.23%"
