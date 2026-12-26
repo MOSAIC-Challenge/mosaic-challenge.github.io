@@ -205,9 +205,9 @@ This is a ranking proxy, not a physical conversion between unlike resource types
 
 ### Efficiency report
 
-Every submission ZIP contains `predictions.jsonl`. Teams seeking an efficiency or combined ranking also provide a completed `efficiency-report.yml` and a strict three-line `efficiency.txt` summary. The YAML report covers complete-pipeline runtime, hardware or API usage, optional batch-size information, peak memory, software/model versions, evidence, workload accounting, and the calculated efficiency value. Codabench and the private references supply the submission identity, utterance count, and evaluation-audio duration. The TXT summary supplies the computational category, adjusted efficiency, and matching unit for leaderboard processing.
+Every submission ZIP contains `predictions.jsonl`. Teams seeking an efficiency or combined ranking provide a strict three-line `efficiency.txt` summary and should also provide `efficiency-report.yml` for organizer review. The YAML report covers complete-pipeline runtime, hardware or API usage, optional batch-size information, peak memory, software/model versions, evidence, workload accounting, and the calculated efficiency value. Codabench and the private references supply the submission identity, utterance count, and evaluation-audio duration. The TXT summary supplies the computational category, adjusted efficiency, and matching unit for provisional leaderboard processing.
 
-Performance and efficiency validation are independent. Valid predictions receive performance scores even if the efficiency files need correction. A system enters an efficiency leaderboard and the combined ranking only after both efficiency files pass validation.
+Performance and efficiency processing are independent. Valid predictions receive performance scores regardless of efficiency-report status. A valid `efficiency.txt` produces provisional efficiency and combined-ranking values immediately. The YAML report is non-blocking during automated scoring and is reviewed by the organizers before results become official.
 
 <p><a class="button" href="{{ '/assets/templates/mosaic-efficiency-report-template.yml' | relative_url }}" download="mosaic-efficiency-report-template.yml">Download the YAML report template <span aria-hidden="true">↓</span></a></p>
 
@@ -219,6 +219,6 @@ Eligible submissions must:
 
 - provide all three task outputs for every required test utterance;
 - disclose external data, pretrained models, services, and other resources; and
-- submit a complete and internally consistent efficiency report and summary to qualify for an efficiency or combined ranking.
+- submit a valid efficiency summary for provisional efficiency or combined ranking, and substantiate the claim during organizer verification.
 
-Organizers may audit top-ranked and randomly sampled submissions. Systems that cannot substantiate their reported results or resource use under the published verification criteria may be excluded from official rankings and challenge results.
+Organizers may audit top-ranked and randomly sampled submissions. A YAML warning is visible only to the submitting team and organizers, not as a public leaderboard annotation. Systems that cannot substantiate their reported results or resource use under the published verification criteria may have their efficiency value corrected or be excluded from official rankings and challenge results.
