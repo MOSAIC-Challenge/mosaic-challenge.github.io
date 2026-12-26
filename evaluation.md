@@ -205,7 +205,9 @@ This is a ranking proxy, not a physical conversion between unlike resource types
 
 ### Efficiency report
 
-Each submission ZIP contains `predictions.jsonl`, a completed `efficiency-report.yml`, and a strict three-line `efficiency.txt` summary. The YAML report covers team and submission identifiers, evaluation duration, complete-pipeline runtime, batch size, hardware or API usage, peak memory, software/model versions, evidence, workload accounting, and the calculated efficiency value. The TXT summary supplies the computational category, adjusted efficiency, and matching unit for leaderboard processing.
+Every submission ZIP contains `predictions.jsonl`. Teams seeking an efficiency or combined ranking also provide a completed `efficiency-report.yml` and a strict three-line `efficiency.txt` summary. The YAML report covers complete-pipeline runtime, hardware or API usage, optional batch-size information, peak memory, software/model versions, evidence, workload accounting, and the calculated efficiency value. Codabench and the private references supply the submission identity, utterance count, and evaluation-audio duration. The TXT summary supplies the computational category, adjusted efficiency, and matching unit for leaderboard processing.
+
+Performance and efficiency validation are independent. Valid predictions receive performance scores even if the efficiency files need correction. A system enters an efficiency leaderboard and the combined ranking only after both efficiency files pass validation.
 
 <p><a class="button" href="{{ '/assets/templates/mosaic-efficiency-report-template.yml' | relative_url }}" download="mosaic-efficiency-report-template.yml">Download the YAML report template <span aria-hidden="true">↓</span></a></p>
 
@@ -217,6 +219,6 @@ Eligible submissions must:
 
 - provide all three task outputs for every required test utterance;
 - disclose external data, pretrained models, services, and other resources; and
-- submit a complete and internally consistent efficiency report and summary.
+- submit a complete and internally consistent efficiency report and summary to qualify for an efficiency or combined ranking.
 
 Organizers may audit top-ranked and randomly sampled submissions. Systems that cannot substantiate their reported results or resource use under the published verification criteria may be excluded from official rankings and challenge results.

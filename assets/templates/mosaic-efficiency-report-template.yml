@@ -1,36 +1,32 @@
 # MOSAIC efficiency report template
-# Draft version 0.2 -- complete one report for each submitted system.
+# Draft version 0.3 -- complete one report for each submitted system seeking
+# an efficiency or combined ranking.
 # Use null when a requested value is unavailable and explain why under notes.
 # Complete every cpu, gpu, or api section used by the system; leave unused sections null.
 # Workload shares must sum to 100. Pure systems assign 100 to one category.
+# The organizers obtain the submitter, submission identifier, utterance count,
+# and evaluation-audio duration directly from Codabench and the reference data.
 
-report_version: "0.2"
+report_version: "0.3"
 team:
-  team_id: null
   team_name: null
   primary_contact_email: null
 
 submission:
-  submission_id: null
   system_name: null
   category: null # cpu, gpu, or api; hybrids use the category with the largest workload share
   evaluation_release: null
   run_date_utc: null # YYYY-MM-DD
 
-evaluation_data:
-  utterance_count: null
-  audio_duration_seconds: null
-
 timing:
   total_runtime_seconds: null
-  batch_size: null
+  batch_size: null # optional number or concise description; explain variable batching under notes
   included_stages:
     model_loading: true
     preprocessing: true
     inference: true
     postprocessing: true
     json_writing: true
-    api_retries_and_failed_requests: true
   excluded_stages:
     installation: true
     model_downloading: true
@@ -53,7 +49,7 @@ system_environment:
 
 # CPU efficiency =
 # (total_runtime_seconds / 3600 * physical_cores_used)
-# / (audio_duration_seconds / 3600)
+# / organizer-defined evaluation-audio hours
 cpu:
   processor_model: null
   socket_count: null
@@ -66,7 +62,7 @@ cpu:
   calculated_core_hours_per_audio_hour: null
 
 # GPU efficiency =
-# sum(device runtime seconds) / audio_duration_seconds
+# sum(device runtime hours) / organizer-defined evaluation-audio hours
 gpu:
   devices:
     - vendor: null
@@ -82,7 +78,7 @@ gpu:
   calculated_gpu_hours_per_audio_hour: null
 
 # API efficiency =
-# total published-list-price cost in USD / (audio_duration_seconds / 3600)
+# total published-list-price cost in USD / organizer-defined evaluation-audio hours
 api:
   provider: null
   service_or_model: null

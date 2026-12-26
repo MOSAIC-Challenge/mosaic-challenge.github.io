@@ -22,19 +22,19 @@ During evaluation, participants can view only their own results. Preliminary pub
 
 ## Overview
 
-Participating teams receive the blind-test WAV files and `manifest.jsonl`, but not the reference JSON files. Each submission is one ZIP archive containing exactly three files: `predictions.jsonl`, `efficiency-report.yml`, and `efficiency.txt`. Predictions are matched to the organizers' private references by `utterance_id` after structural and package-level validation.
+Participating teams receive the blind-test WAV files and `manifest.jsonl`, but not the reference JSON files. Each submission is one ZIP archive containing the required `predictions.jsonl` file. Teams seeking an efficiency or combined ranking also include `efficiency-report.yml` and `efficiency.txt`. Predictions are matched to the organizers' private references by `utterance_id` after structural and package-level validation.
 
 Each prediction must contain all three required outputs: a speaker-cluster assignment, token-level language labels, and the speech transcript. Teams cannot select a subset of tasks, and partial-task submissions are not eligible for an official ranking.
 
-No audio files should be returned with a submission. Place all three required files at the root of the ZIP archive; do not enclose them in an additional directory.
+No audio files should be returned with a submission. Place all submitted files at the root of the ZIP archive; do not enclose them in an additional directory.
 
-## Required submission package
+## Submission package
 
 ```text
 submission.zip
-├── predictions.jsonl
-├── efficiency-report.yml
-└── efficiency.txt
+├── predictions.jsonl       # required for performance scoring
+├── efficiency-report.yml   # required for efficiency and combined rankings
+└── efficiency.txt          # required for efficiency and combined rankings
 ```
 
 ### Predictions
@@ -66,13 +66,13 @@ Two illustrative lines from one `predictions.jsonl` file are shown below:
 
 ### Full efficiency report
 
-`efficiency-report.yml` is the complete self-reported computational record for the submitted system. It documents hardware or API details, runtime, workload shares, memory, software and model versions, pricing, supporting evidence, and the attestation. Pure systems complete one computational category with a 100% workload share. Hybrid systems complete every applicable section and report workload shares totaling 100%.
+`efficiency-report.yml` is the complete self-reported computational record for a system seeking an efficiency or combined ranking. It documents hardware or API details, runtime, workload shares, memory, software and model versions, pricing, supporting evidence, and the attestation. Pure systems complete one computational category with a 100% workload share. Hybrid systems complete every applicable section and report workload shares totaling 100%. Codabench supplies the submitter and submission identifiers, while the scorer obtains the utterance count and evaluation-audio duration from the private reference data; participants do not enter those values in the report.
 
 <p><a class="button" href="{{ '/assets/templates/mosaic-efficiency-report-template.yml' | relative_url }}" download="efficiency-report.yml">Download the YAML report template <span aria-hidden="true">↓</span></a></p>
 
 ### Efficiency summary
 
-`efficiency.txt` is a strict machine-readable summary used to place and rank the system on the applicable efficiency leaderboard. It contains exactly three `key=value` lines and no additional prose:
+`efficiency.txt` is a strict machine-readable summary used to place and rank the system on the applicable efficiency leaderboard. It is required together with the YAML report for efficiency and combined-ranking eligibility, and contains exactly three `key=value` lines with no additional prose:
 
 ```text
 category=GPU
@@ -133,27 +133,29 @@ The detailed workload shares, evidence, and calculation must also appear in `eff
 
 ## Package validation
 
-The published JSON Schema checks each line's prediction object. The submission validator will additionally require that:
+Performance and efficiency are validated independently. A valid prediction file receives performance scores even when the efficiency files are missing, incomplete, or invalid. An unresolved efficiency-report problem makes the submission ineligible for an efficiency or combined ranking until corrected; it does not erase or suppress the performance result.
 
-- the ZIP root contains exactly `predictions.jsonl`, `efficiency-report.yml`, and `efficiency.txt`;
+The published JSON Schema checks each line's prediction object. For performance scoring, the submission validator requires that:
+
+- the ZIP root contains `predictions.jsonl` and no unrecognized files or directories;
 - `predictions.jsonl` contains exactly one object for every expected blind-test WAV;
 - every prediction contains all three required task outputs;
 - there are no missing or extra utterances;
 - `audio` and `utterance_id` agree with the blind manifest;
 - every language label is a permitted lowercase ISO 639-3 code;
 - participant files contain no `amb` tokens; and
-- speaker-cluster identifiers are used consistently across files;
-- `efficiency.txt` uses a permitted uppercase category, the corresponding unit, and a finite non-negative decimal value; and
-- the category and adjusted efficiency in `efficiency.txt` agree with `efficiency-report.yml`.
+- speaker-cluster identifiers are used consistently across files.
 
-Submissions that fail structural, schema, coverage, task-completeness, or efficiency-report validation are rejected and receive no score. Missing, additional, or malformed required files; missing task outputs; malformed JSON lines; schema violations; duplicate or unknown utterance IDs; invalid language labels; participant-produced `amb` labels; and inconsistent efficiency values are validation failures. The organizers do not insert default predictions or assign a substitute zero score.
+For efficiency eligibility, both efficiency files must be present, `efficiency.txt` must use a permitted uppercase category with the corresponding unit and a finite non-negative decimal value, and its category and adjusted value must agree with `efficiency-report.yml`.
+
+Submissions that fail prediction structure, schema, coverage, or task-completeness validation are rejected and receive no performance score. Missing or malformed predictions; missing task outputs; malformed JSON lines; schema violations; duplicate or unknown utterance IDs; invalid language labels; and participant-produced `amb` labels are performance-validation failures. Missing, incomplete, or inconsistent efficiency files instead produce an efficiency status of **pending correction** or **not eligible**. The organizers do not insert default predictions or assign a substitute zero score.
 
 A structurally valid prediction that is scientifically wrong is scored normally: incorrect speaker clusters, token languages, switch points, and transcript units reduce the corresponding metrics. The organizers plan to provide an automated validator so teams can check structure, filenames, coverage, and language labels before upload.
 
 ## Submission attempts and official entries
 
 - Each team receives five submission attempts per computational category during evaluation.
-- An invalid upload is rejected but still consumes one attempt.
+- An upload with invalid predictions is rejected but still consumes one attempt. A submission with valid predictions but unresolved efficiency reporting receives a performance result and remains ineligible for efficiency and combined rankings until corrected.
 - The best eligible submission from each team is retained as that team's single official result in the applicable category.
 - A team may enter separate complete systems in the CPU, GPU, and API categories.
 - Every category entry must provide all three required task outputs and its own efficiency report.
@@ -164,6 +166,6 @@ A structurally valid prediction that is scientifically wrong is scored normally:
 
 Systems must operate automatically. Participants must disclose pretrained models, services, and other resources and provide enough information to support reproducibility checks. Selected submissions may be asked for additional implementation materials.
 
-Participants seeking inclusion on a CPU, GPU, or API accuracy-efficiency leaderboard must also submit a complete self-reported inference-cost record. CPU reports support the calculation of physical core-hours per audio hour; GPU reports support GPU-hours per audio hour; API reports apply the provider's published list price to reported evaluation usage and support USD per audio hour. Hybrid systems report CPU, GPU, and API workload shares totaling 100% and enter the category with the largest share. Their measured dominant-category resource use is divided by that share to obtain the adjusted ranking value. Training and fine-tuning costs are reported separately from evaluation-time inference costs.
+Participants seeking inclusion on a CPU, GPU, or API accuracy-efficiency leaderboard must also submit a complete self-reported inference-cost record. CPU reports support the calculation of physical core-hours per audio hour; GPU reports support GPU-hours per audio hour; API reports apply the provider's published list price to reported evaluation usage and support USD per audio hour. Hybrid systems report CPU, GPU, and API workload shares totaling 100% and enter the category with the largest share. Their measured dominant-category resource use is divided by that share to obtain the adjusted ranking value. Training and fine-tuning costs are reported separately from evaluation-time inference costs. Batch size is optional and may be reported as a number or a concise description. API retry and failure counts apply only to systems that use an external API.
 
 Upload the completed ZIP through **My Submissions** on Codabench after the evaluation phase opens. The reporting template may receive field-level refinements before evaluation opens; any revision will be announced on the challenge website and reflected in the starting kit.
