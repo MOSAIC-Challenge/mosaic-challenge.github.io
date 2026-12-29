@@ -12,6 +12,8 @@
   url: /dates/
 - title: Organizers
   url: /organizers/
+- title: FAQ
+  url: /faq/
 - title: Register
   url: /registration/
   emphasis: true
