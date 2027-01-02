@@ -70,6 +70,10 @@ Two illustrative lines from one `predictions.jsonl` file are shown below:
 
 <p><a class="button" href="{{ '/assets/templates/mosaic-efficiency-report-template.yml' | relative_url }}" download="efficiency-report.yml">Download the YAML report template <span aria-hidden="true">↓</span></a></p>
 
+The GPU sample ZIP includes example predictions, a commented efficiency report, and its matching efficiency summary. The values are illustrative. A real submission must include your own measurements and predictions for every blind-test recording.
+
+<p><a class="button" href="{{ '/assets/templates/MOSAIC_2027_Sample_Submission_GPU.zip' | relative_url }}" download>Download the GPU sample submission <span aria-hidden="true">↓</span></a></p>
+
 ### Efficiency summary
 
 `efficiency.txt` is the strict machine-readable summary used to place and rank the system provisionally on the applicable efficiency leaderboard. It is the only efficiency file required for automated efficiency and combined-ranking output, and contains exactly three `key=value` lines with no additional prose:
