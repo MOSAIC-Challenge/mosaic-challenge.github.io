@@ -124,7 +124,7 @@ The detailed workload shares, evidence, and calculation must also appear in `eff
 
 - Include lexical scoring units only.
 - Omit punctuation, laughter, noise, silence, fillers, partial-word markers, and annotation tags.
-- Use lowercase three-letter ISO 639-3 language codes. Codes can be verified in the [official ISO 639-3 code table](https://iso639-3.sil.org/code_tables/639/data).
+- Use lowercase, three-letter ISO 639-3 individual-language codes, with three exceptions: Submit `msa` for Malay, `ara` for Arabic (including Egyptian Arabic), and `swa` for Swahili. Codes can be verified in the [official ISO 639-3 code table](https://iso639-3.sil.org/code_tables/639/data).
 - Language-pair metadata is not provided for evaluation recordings. Systems must determine which languages are present and submit their best language prediction for every token.
 - Split clearly mixed-script forms into language-bearing scoring units. For example, `准备ing` becomes `准/cmn`, `备/cmn`, and `ing/eng`.
 - Do not include recording-level or token-level timestamps.
